@@ -1,0 +1,24 @@
+name: Browser receipt tests
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  receipt-browser:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npm run build
+      - name: Exercise production receipt
+        shell: bash
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl --silent --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ >/dev/null
+          node tests/receipt.browser.mjs
