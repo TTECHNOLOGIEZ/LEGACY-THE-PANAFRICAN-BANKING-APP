@@ -1,0 +1,7 @@
+.workspaceNav.mast { display:flex; align-items:center; justify-content:space-between; overflow:visible; flex-wrap:wrap; margin:auto; gap:8px 24px; padding:16px 4%; position:relative; z-index:20; }
+.mast.workspaceNav .logo { flex:0 0 auto; width:auto; margin-right:auto; }
+.mast summary { cursor:pointer; padding:12px 18px; border-radius:28px; background:#073b34; color:white; }
+.mast details > div { position:absolute; top:100%; right:4%; background:white; border:1px solid #cbded7; width:min(480px,92%); box-sizing:border-box; padding:16px; border-radius:18px; box-shadow:0 14px 32px #073b341a; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:auto; max-height:65dvh; }
+.mast details a { white-space:normal; padding:4px 10px; font-size:15px; }
+.mast details a:hover { background:#ecf7f0; }
+@media(max-width:680px){ .workspaceNav.mast { gap:4px 10px; font-size:14px; } .mast > a { order:2; } .mast details { margin-left:auto; } .mast.workspaceNav .logo { margin-right:0; } .mast.workspaceNav::before { content:''; flex-basis:100%; order:1; } }
