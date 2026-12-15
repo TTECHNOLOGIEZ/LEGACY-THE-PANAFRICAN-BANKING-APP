@@ -1,6 +1,50 @@
-.workspacePage{max-width:780px;margin:auto;padding:40px 5%;color:#073b34;font:16px/1.6 system-ui;overflow-wrap:anywhere}
-.workspacePage h1{font:normal clamp(36px,6vw,64px)/1.15 Georgia;margin:14px 0 24px}
-.workspacePage h2{margin:24px 0 8px}.workspacePage article{border-top:1px solid #cbded7;padding:18px 0}
-.workspacePage :is(input,select,button){font:inherit;max-width:100%;padding:10px 14px;border:1px solid #53776b;border-radius:10px;margin:6px 6px 8px 0;background:white;color:inherit}
-.workspacePage label{display:block}.workspacePage button{cursor:pointer;background:#00654c;color:white}.workspacePage button:disabled{background:#536762;cursor:default}.workspacePage :focus-visible{outline:3px solid #00654c;outline-offset:3px}.workspacePage progress{accent-color:#00654c;display:block;width:100%}.workspacePage a{text-decoration:underline}.workspacePage ol{padding-left:24px}
-.workspaceNav{gap:8px 18px}.workspaceNav .logo{flex-basis:100%}
+.workspacePage, .workspaceNav {
+  --ink: #073b34;
+  --accent: #00654c;
+  --line: #cbded7;
+  background: white;
+  color: var(--ink);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+.workspacePage {
+  max-width: 780px;
+  margin: auto;
+  padding: clamp(24px, 5vw, 48px) 5%;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.workspacePage h1 { font: normal clamp(2rem, 6vw, 4rem)/1.15 Georgia, serif; margin: 14px 0 24px; }
+.workspacePage h2 { margin: 24px 0 8px; }
+.workspacePage article { border-top: 1px solid var(--line); padding: 18px 0; }
+.workspacePage :is(input, select, button) {
+  box-sizing: border-box;
+  font: inherit;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #53776b;
+  border-radius: 10px;
+  margin: 6px 0.35rem 8px 0;
+  background: white;
+  color: inherit;
+}
+.workspacePage label { display: block; }
+.workspacePage button { cursor: pointer; background: var(--accent); color: white; }
+.workspacePage button:disabled { background: #536762; cursor: default; }
+:is(.workspacePage, .workspaceNav) :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.workspacePage progress { accent-color: var(--accent); display: block; width: 100%; }
+.workspacePage a { text-decoration: underline; }
+.workspacePage ol { padding-left: 24px; }
+.workspaceNav { display: flex; flex-wrap: wrap; gap: 4px 20px; border-bottom: 1px solid var(--line); }
+.workspaceNav .logo { flex-basis: 100%; }
+@media (max-width: 640px) {
+  .workspaceNav {
+    box-sizing: border-box;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 10px 16px;
+    scroll-padding-inline: 16px;
+    scrollbar-width: thin;
+  }
+  .workspaceNav :is(a, .logo) { width: auto; flex: none; white-space: nowrap; }
+}
