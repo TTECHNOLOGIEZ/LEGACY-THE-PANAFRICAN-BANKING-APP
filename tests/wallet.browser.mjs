@@ -21,11 +21,13 @@ try {
     await page.locator('#quote-amount').waitFor();
     await page.getByRole('link',{name:/Transfer studio/}).click();
     await click('Review example');
-    assert.match(await page.locator('dl').innerText(), /1,532.30/);
+    assert.match(await page.locator('dl').innerText(), /1,532\.30/);
     await click('Finish simulation');
-    await page.getByText('Ama · Accra', {exact:false}).locator('visible=true').first().waitFor().catch(()=>{});
-    await page.locator('summary').first().click();
+    await page.locator('summary').filter({hasText:'Ama'}).click();
     await page.getByText(/Not proof of payment/).waitFor();
+    await page.getByText(/Sample card · Active/).click();
+    await click('Freeze sample card');
+    await page.getByText(/Sample card · Frozen/).waitFor();
     await page.close();
   }
 } finally { await browser.close(); }
