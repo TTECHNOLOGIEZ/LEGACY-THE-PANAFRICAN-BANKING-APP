@@ -8,6 +8,29 @@ const ledger = {
   GBP: [['Client payment', 1250], ['Train', -46]],
 };
 
+function totals(rows) {
+  const incoming = rows.reduce((sum, [, n]) => sum + Math.max(n, 0), 0);
+  const outgoing = rows.reduce((sum, [, n]) => sum - Math.min(n, 0), 0);
+  return { incoming, outgoing, balance: incoming - outgoing };
+}
+
+function Overview() {
+  return <details>
+    <summary>Compare wallets</summary>
+    <p>Bars show the share of income spent in each currency. No conversion is applied.</p>
+    {Object.entries(ledger).map(([code, rows]) => {
+      const { balance, incoming, outgoing } = totals(rows);
+      const ratio = incoming ? outgoing / incoming : null;
+      return <p key={code}>
+        {code} {balance.toFixed(2)} available · {ratio === null ? 'No income' : <>
+          {(ratio * 100).toFixed(1)}% spent{' '}
+          <meter aria-label={`${code} share spent`} value={ratio} max={Math.max(1, ratio)} />
+        </>}
+      </p>;
+    })}
+  </details>;
+}
+
 export default function Wallet() {
   const [code, select] = useState('GHS');
   const [hidden, hide] = useState(false);
@@ -16,8 +39,7 @@ export default function Wallet() {
   const rows = ledger[code];
   const format = new Intl.NumberFormat('en-GB', { style: 'currency', currency: code, currencyDisplay: 'code' });
   const money = n => hidden ? '••••' : format.format(n);
-  const incoming = rows.reduce((sum, [,n]) => sum + Math.max(n,0), 0);
-  const outgoing = rows.reduce((sum, [,n]) => sum - Math.min(n,0), 0);
+  const { incoming, outgoing, balance } = totals(rows);
   const visible = rows.filter(([label,n]) =>
     (filter === 'All' || (filter === 'In' ? n > 0 : n < 0)) &&
     label.toLowerCase().includes(query.trim().toLowerCase())
@@ -34,7 +56,7 @@ export default function Wallet() {
     <div className="accountSplit">
       <section key={code} aria-label="Wallet balance">
         Available balance
-        <strong aria-live="polite">{money(incoming-outgoing)}</strong>
+        <strong aria-live="polite">{money(balance)}</strong>
         <button onClick={() => hide(!hidden)}>{hidden?'Show':'Hide'} amounts</button>
       </section>
       <aside aria-label="Cash flow">
@@ -44,6 +66,7 @@ export default function Wallet() {
         <a href="#studio">Simulate a transfer →</a>
       </aside>
     </div>
+    {!hidden && <Overview />}
     <h2>Activity</h2>
     <label>Search by description<input type="search" value={query} onChange={e=>setQuery(e.target.value)} /></label>
     {['All','In','Out'].map(f => <button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}
