@@ -3,28 +3,26 @@ import Logo from './components/Logo.jsx';
 import Converter from './components/Converter.jsx';
 import { simulate } from './lib/simulation.js';
 import './home.css';
-import './atlas.css';
+import './arrival.css';
 
-const cities = { GHS: 'Accra', KES: 'Nairobi', NGN: 'Lagos' };
-
-function Atlas() {
-  const [code, choose] = useState('GHS');
-  const sample = simulate('100', code);
-  return <section className="atlas" aria-labelledby="atlas-title">
-    <div>
-      <small>ROUTE ATLAS / USD 100</small>
-      <h2 id="atlas-title">One starting amount. Three destinations.</h2>
-      <p>Compare a fixed example after a USD 0.50 fee. These cities illustrate the demo, not service availability.</p>
-      {Object.entries(cities).map(([key,city]) => <button type="button" key={key} aria-pressed={code === key} onClick={() => choose(key)}>{city}</button>)}
+const routes = [['Accra','GHS'], ['Lagos','NGN'], ['Nairobi','KES']];
+function Journey() {
+  const [index, choose] = useState(0);
+  const [city, code] = routes[index];
+  const payout = simulate('100', code).received / 100;
+  const arc = `M35 130 Q220 ${-64 + index * 36} 445 130`;
+  return <section className="journey" aria-label="Compare destinations">
+    <div><small>ONE HUNDRED US DOLLARS</small><h2>Where is it going?</h2>
+      {routes.map(([name], i) => <button key={name} aria-pressed={index === i} onClick={() => choose(i)}>{name}</button>)}
+      <p>Illustrative USD 0.50 fee included. Not a live offer.</p>
     </div>
     <div aria-live="polite">
-      <svg key={code} viewBox="0 0 320 112" aria-hidden="true" fill="none" stroke="currentColor">
-        <path d="M12 90H308" strokeDasharray="2 6" />
-        <path className="arc" pathLength="1" d={`M12 90 Q160 ${code === 'GHS' ? -65 : code === 'KES' ? 0 : -30} 308 90`} strokeWidth="2" />
-        <circle cx="12" cy="90" r="6" fill="white"/><circle cx="308" cy="90" r="6" fill="currentColor"/>
+      <svg viewBox="0 0 480 158" aria-hidden="true" fill="none">
+        <g stroke="#417b69">{Array.from({length: 14}, (_, i) => <path key={i} d={`M35 130 Q220 ${-64 + i * 13} 445 130`} />)}</g>
+        <path key={code} d={arc} stroke="#dcfe92" strokeWidth="4" pathLength="1" className="thread" />
+        <circle cx="35" cy="130" r="9" fill="white"/><circle cx="445" cy="130" r="9" fill="#dcfe92"/>
       </svg>
-      <p>{cities[code]} · Estimated payout</p>
-      <strong>{code} {(sample.received / 100).toLocaleString('en-US',{minimumFractionDigits:2})}</strong>
+      <p>Estimated payout in {city}</p><b>{code} {payout.toLocaleString('en-US',{minimumFractionDigits:2})}</b>
     </div>
   </section>;
 }
@@ -33,26 +31,26 @@ export default function App() {
   const [intro, setIntro] = useState(() => !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
     if (!intro) return;
-    const timer = setTimeout(() => setIntro(false), 1200);
-    return () => clearTimeout(timer);
+    const dismiss = () => setIntro(false);
+    const timer = setTimeout(dismiss, 1050);
+    window.addEventListener('keydown', dismiss);
+    return () => { clearTimeout(timer); window.removeEventListener('keydown', dismiss); };
   }, [intro]);
-  return <div className="studioHome">
-    {intro && <div className="brandFlash" aria-hidden="true"><Logo size={78} animate /></div>}
+  return <div className="studioHome arrival">
+    {intro && <div className="brandFlash" aria-hidden="true"><Logo size={76} animate /></div>}
     <main>
-      <div>
-        <small>LEGACY / TRANSFER SANDBOX</small>
-        <h1>What arrives<br/><em>after fees?</em></h1>
-        <p>Choose two currencies to see the fee, the amount converted and the estimated payout.</p>
-        <p>Example rates only. No accounts are opened and no money moves.</p>
-        <a href="#wallet">Explore demo wallet →</a>
+      <div className="lead">
+        <small>LEGACY · TRANSFER SANDBOX</small>
+        <h1>Across borders.<br/><em>Closer to home.</em></h1>
+        <p>See what arrives in Accra, Lagos or Nairobi. Compare a fee, check the rate and try a transfer without moving money.</p>
+        <a className="start" href="#studio">Try a transfer ↗</a><a href="#wallet">Explore demo wallet →</a>
       </div>
       <Converter />
     </main>
-    <Atlas />
-    <section id="method">
-      <h2>Follow the calculation</h2>
-      <ol><li>Start with the amount in the sending currency.</li><li>Subtract the estimated fee. If it covers the full amount, the estimate is zero.</li><li>Multiply the remainder by the example rate. Displayed figures are rounded.</li></ol>
-      <a href="#studio">Review a sample transfer →</a>
+    <Journey />
+    <section id="method"><h2>How the estimate works</h2>
+      <p>We subtract the fee before converting the balance at the example rate. We round the payout to two decimal places.</p>
+      <a href="#costs">Compare rates after fees →</a>
     </section>
   </div>;
 }
