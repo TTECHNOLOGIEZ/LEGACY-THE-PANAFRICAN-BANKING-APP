@@ -1,0 +1,36 @@
+nav.workspaceNav {
+  position: relative;
+  z-index: 80;
+  overflow: visible;
+  margin: auto;
+  padding: 16px 4%;
+  gap: 8px clamp(12px, 3vw, 36px);
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+nav.workspaceNav .logo { flex: 0 0 auto; width: auto; }
+.workspaceNav summary { cursor: pointer; padding: 10px 14px; border-radius: 24px; color: white; background: var(--accent); }
+.toolMenu {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
+  width: min(100%, 680px);
+  max-height: 65dvh;
+  overflow: auto;
+  gap: 20px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 16px 44px #073b341a;
+}
+.toolMenu h2 { font: 600 13px system-ui; color: #50665e; margin-bottom: 8px; }
+.toolMenu a { display: flex; width: 100%; }
+.toolMenu a:hover { text-decoration: underline; }
+@media (max-width: 680px) {
+  nav.workspaceNav { justify-content: space-between; font-size: 14px; }
+  nav.workspaceNav .logo { margin: 0; }
+  nav.workspaceNav > a { order: 1; }
+  nav.workspaceNav::before { content: ''; flex-basis: 100%; order: 1; height: 0; }
+}
