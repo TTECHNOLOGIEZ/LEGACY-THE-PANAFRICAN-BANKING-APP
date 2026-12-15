@@ -1,0 +1,4 @@
+# Cloudflare Pages (static mirror / edge CDN)
+name = "legacy-web"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

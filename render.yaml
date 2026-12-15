@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: legacy-api
+    runtime: node
+    rootDir: api
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: WISE_PLATFORM_API_KEY
+        sync: false
+      - key: OPENEXCHANGERATES_APP_ID
+        sync: false
