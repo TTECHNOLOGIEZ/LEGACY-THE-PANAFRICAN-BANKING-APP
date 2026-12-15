@@ -7,7 +7,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: CORS_ORIGINS
-        value: https://legacy-web.vercel.app
+        value: https://legacy-web-rho.vercel.app,https://legacy-web-ttechnologie.vercel.app
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY

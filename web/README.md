@@ -1,5 +1,7 @@
 # @legacy/web
 
+**Live:** https://legacy-web-rho.vercel.app
+
 Flagship site for LEGACY: animated brand intro, live fee calculator, route-map motion graphics, white UI.
 
 ```bash
@@ -10,4 +12,4 @@ npm test        # fee engine unit tests
 npm run build
 ```
 
-Vercel: set **Root Directory = `web`**. Cloudflare Pages: build `npm run build`, output `dist`.
+Vercel: project `legacy-web`, Root Directory = `web`. Cloudflare Pages: build `npm run build`, output `dist`.
