@@ -1,0 +1,6 @@
+.workspacePage{max-width:780px;margin:auto;padding:40px 5%;color:#073b34;font:16px/1.6 system-ui;overflow-wrap:anywhere}
+.workspacePage h1{font:normal clamp(36px,6vw,64px)/1.15 Georgia;margin:14px 0 24px}
+.workspacePage h2{margin:24px 0 8px}.workspacePage article{border-top:1px solid #cbded7;padding:18px 0}
+.workspacePage :is(input,select,button){font:inherit;max-width:100%;padding:10px 14px;border:1px solid #53776b;border-radius:10px;margin:6px 6px 8px 0;background:white;color:inherit}
+.workspacePage label{display:block}.workspacePage button{cursor:pointer;background:#00654c;color:white}.workspacePage button:disabled{background:#536762;cursor:default}.workspacePage :focus-visible{outline:3px solid #00654c;outline-offset:3px}.workspacePage progress{accent-color:#00654c;display:block;width:100%}.workspacePage a{text-decoration:underline}.workspacePage ol{padding-left:24px}
+.workspaceNav{gap:8px 18px}.workspaceNav .logo{flex-basis:100%}
