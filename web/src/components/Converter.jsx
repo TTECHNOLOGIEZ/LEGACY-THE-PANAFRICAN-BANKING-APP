@@ -28,6 +28,7 @@ export default function Converter() {
     {q && <dl className="meta">
       <div><dt>Illustrative exchange rate</dt><dd>1 {from} = {q.rate.toFixed(4)} {to}</dd></div>
       <div><dt>Estimated fee</dt><dd>{money(q.fee, from)}</dd></div>
+      <div><dt>Amount converted after fee</dt><dd>{money(Math.max(0, Number(amount) - q.fee), from)}</dd></div>
     </dl>}
     <details className="fine"><summary>How this estimate works</summary><p>We subtract the model fee before converting the remainder at a fixed example rate. If the fee exceeds the amount, the recipient estimate is zero.</p></details>
     <p className="fine">Sandbox only. No money is sent and no rate is reserved.</p>

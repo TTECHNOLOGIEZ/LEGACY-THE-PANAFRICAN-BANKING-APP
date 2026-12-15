@@ -1,0 +1,15 @@
+name: Web build
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test *.test.mjs api/src/*.test.js web/src/lib/*.test.js
+      - run: npm install && npm run build
+        working-directory: web
