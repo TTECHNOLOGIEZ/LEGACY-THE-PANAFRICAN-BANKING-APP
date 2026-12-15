@@ -1,30 +1,32 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { quote } from './fees.js';
+import { simulate } from './simulation.js';
 
 const API = import.meta.env.VITE_API_URL || 'https://legacy-api-jsq7.onrender.com';
 
-// Optimistic: render the local quote instantly, then reconcile with the server (debounced).
 export function useQuote(amount, from, to) {
-  const local = useMemo(() => quote(amount || 0, from, to), [amount, from, to]);
   const [remote, setRemote] = useState(null);
-  const [live, setLive] = useState(false);
-
+  const key = new URLSearchParams({amount,from,to}).toString();
+  const local = quote(amount, from, to);
+  const simulation = from === 'USD' ? simulate(String(amount), to) : null;
+  if (simulation) {
+    local.fee = simulation.fee / 100;
+    local.received = simulation.received / 100;
+  }
   useEffect(() => {
-    setRemote(null);
     if (!(amount > 0)) return;
-    const ctrl = new AbortController();
-    const t = setTimeout(async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
       try {
-        const r = await fetch(`${API}/v1/quote?amount=${amount}&from=${from}&to=${to}`, { signal: ctrl.signal });
-        if (!r.ok) throw new Error(String(r.status));
-        setRemote(await r.json());
-        setLive(true);
-      } catch (e) {
-        if (e.name !== 'AbortError') setLive(false);
-      }
+        const response = await fetch(`${API}/v1/quote?${key}`, {signal: controller.signal});
+        if (!response.ok) return;
+        const result = await response.json();
+        if (!controller.signal.aborted) setRemote({key, result});
+      } catch { /* The local example remains available offline. */ }
     }, 350);
-    return () => { clearTimeout(t); ctrl.abort(); };
-  }, [amount, from, to]);
-
-  return { ...(remote || local), live: live && !!remote };
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [amount, key]);
+  const data = remote?.key === key ? remote.result : null;
+  const agrees = ['rate','fee','received'].every(field => Number.isFinite(data?.[field]) && Math.abs(data[field]-local[field]) < 1e-8);
+  return agrees ? {...local,rate:data.rate,fee:data.fee,received:data.received,live:true} : {...local,live:false};
 }
