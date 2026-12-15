@@ -1,0 +1,23 @@
+name: Wallet browser
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  wallet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: cd web && npm install && npm run build
+      - shell: bash
+        run: |
+          web/node_modules/.bin/vite preview web --host 127.0.0.1 --port 4174 --strictPort &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:4174/ >/dev/null
+          node tests/wallet.browser.mjs
