@@ -2,11 +2,12 @@ services:
   - type: web
     name: legacy-api
     runtime: node
-    rootDir: api
-    buildCommand: npm ci
-    startCommand: npm start
+    buildCommand: cd api && npm ci
+    startCommand: node api/src/server.js
     healthCheckPath: /health
     envVars:
+      - key: CORS_ORIGINS
+        value: https://legacy-web.vercel.app
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY
