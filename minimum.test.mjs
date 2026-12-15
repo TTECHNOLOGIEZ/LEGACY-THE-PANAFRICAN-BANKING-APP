@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {reverse} from './reverse.mjs';import {quote} from './quote.mjs';
+test('minimum sufficient USD, including the sandbox floor and ceiling',()=>{for(const target of [...Array.from({length:9999},(_,i)=>i+1),919999999,920000000]){const q=reverse((target/100).toFixed(2));assert.ok(q.eur>=target);if(q.usd>100)assert.ok(quote(((q.usd-1)/100).toFixed(2)).eur<target);}});
