@@ -7,19 +7,21 @@ import Wallet from './Wallet.jsx';
 
 function Root() {
   const [wallet, setWallet] = React.useState(location.hash === '#wallet');
+  const previous = React.useRef(wallet);
   React.useEffect(() => {
-    function navigate() {
-      setWallet(location.hash === '#wallet');
-      if (!location.hash || location.hash === '#wallet') window.scrollTo(0, 0);
-    }
+    const navigate = () => setWallet(location.hash === '#wallet');
     window.addEventListener('hashchange', navigate);
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
   React.useEffect(() => {
-    const heading = document.querySelector('main h1');
-    if (heading) {
-      heading.tabIndex = -1;
-      heading.focus({preventScroll:true});
+    if (previous.current !== wallet) {
+      previous.current = wallet;
+      window.scrollTo(0, 0);
+      const heading = document.querySelector('main h1');
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({preventScroll:true});
+      }
     }
     if (location.hash === '#method') document.getElementById('method')?.scrollIntoView();
   }, [wallet]);
