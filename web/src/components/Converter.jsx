@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { RATES, quote } from '../lib/fees.js';
+import { RATES } from '../lib/fees.js';
+import { useQuote } from '../lib/useQuote.js';
 
 const codes = Object.keys(RATES);
 const money = (value, currency) => new Intl.NumberFormat('en', { style: 'currency', currency }).format(value);
@@ -9,9 +10,11 @@ export default function Converter() {
   const [from, setFrom] = useState('USD');
   const [to, setTo] = useState('GHS');
   const valid = /^\d+(?:\.\d{0,2})?$/.test(amount) && Number(amount) > 0 && Number(amount) <= 1000000000;
-  const q = valid ? quote(Number(amount), from, to) : null;
+  const live = useQuote(valid ? Number(amount) : 0, from, to);
+  const q = valid ? live : null;
   const options = codes.map(code => <option key={code}>{code}</option>);
   return <section className="card converter" aria-label="Illustrative transfer quote">
+    <span className={`live ${live.live ? 'on' : ''}`} aria-live="polite"><i />{live.live ? 'Served by API' : 'Local estimate'}</span>
     <div className="field"><label htmlFor="quote-amount">You send</label><div className="row">
       <input id="quote-amount" inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value)} aria-invalid={!valid} aria-describedby="amount-limit" />
       <select aria-label="From currency" value={from} onChange={e => setFrom(e.target.value)}>{options}</select>
