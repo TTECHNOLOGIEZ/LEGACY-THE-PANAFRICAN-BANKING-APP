@@ -24,7 +24,7 @@ try {
     assert.match(await page.locator('dl').innerText(), /1,532\.30/);
     await click('Finish simulation');
     await page.locator('summary').filter({hasText:'Ama'}).click();
-    await page.getByText(/Not proof of payment/).waitFor();
+    await page.getByText('Simulation only. Not proof of payment.',{exact:true}).waitFor();
     await page.getByText(/Sample card · Active/).click();
     await click('Freeze sample card');
     await page.getByText(/Sample card · Frozen/).waitFor();
