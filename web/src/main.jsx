@@ -46,6 +46,8 @@ function Root() {
   const [hash, setHash] = useState(location.hash);
   const [person, setPerson] = useState(null);
   const [records, setRecords] = useState([]);
+  // The draft survives in-app navigation only. No amount or recipient in the URL.
+  const [estimate, setEstimate] = useState({ amount: '100', from: 'USD', to: 'GHS' });
   const active = [...primary, ...tools].find(([path]) => path === hash)?.[0] ?? '';
   useEffect(() => {
     const navigate = () => setHash(location.hash);
@@ -67,7 +69,7 @@ function Root() {
   function start(recipient) { setPerson({ ...recipient }); location.hash = 'studio'; }
   return <>
     <Navigation active={active} />
-    {!active && <App />}
+    {!active && <App estimate={estimate} setEstimate={setEstimate} start={start} />}
     {active === '#wallet' && <Wallet />}
     <div hidden={active !== '#studio'}><Studio person={person} history={records} setHistory={setRecords} /></div>
     {pages.map(({ default: Page, path, title }) => <main className="workspacePage" key={path} hidden={active !== path}>

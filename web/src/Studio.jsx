@@ -12,7 +12,14 @@ export default function Studio({person,history,setHistory}){
   const [amount,setAmount]=useState('100');
   const [review,setReview]=useState(null);
   const [query,setQuery]=useState('');
-  useEffect(()=>{if(person){select(person);setReview(null);}},[person]);
+  useEffect(() => {
+    if (!person) return;
+    const { code, name, amount: quotedAmount } = person;
+    select({ code, name: name ?? names[code] });
+    // Recipient selection alone should not overwrite the amount already entered.
+    if (quotedAmount !== undefined) setAmount(quotedAmount);
+    setReview(null);
+  }, [person]);
   const quote=simulate(amount,recipient.code);
   function finish(){
     const item={...review,id:`DEMO-${history.length+1}`,time:new Date().toISOString()};
@@ -30,5 +37,5 @@ export default function Studio({person,history,setHistory}){
     <h2>Session history · {history.length}</h2><label>Find by reference, recipient, city or currency<input type="search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
     {!matches.length&&<p role="status">No examples to display.</p>}
     {matches.map(r=><details key={r.id}><summary>{r.id} · {r.person} · {money(r.cents)}</summary><time>{r.time}</time><Summary item={r}/><p>Simulation only. Not proof of payment.</p><a download={`${r.id}.txt`} href={receipt(r)}>Download simulation summary</a><button onClick={()=>repeat(r)}>Use these details again</button></details>)}
-    <Planning/><details><summary>Session totals</summary><p>Modeled fees: {money(history.reduce((n,r)=>n+r.fee,0))}</p><p>Simulated volume: {money(history.reduce((n,r)=>n+r.cents,0))}</p>{Object.keys(names).map(c=><p key={c}>{money(history.filter(r=>r.code===c).reduce((n,r)=>n+r.received,0),c)}</p>)}</details></main>;
+    <Planning/><details><summary>Session totals</summary><p>Modeled fees: {money(history.reduce((n,r)=>n+r.fee,0))}</p><p>Simulated volume: {money(history.reduce((n,r)=>n+r.cents,0))}</p>{Object.keys(names).map(c=><p key={c}>{c} {money(history.filter(r=>r.code===c).reduce((n,r)=>n+r.received,0),c)}</p>)}</details></main>;
 }
