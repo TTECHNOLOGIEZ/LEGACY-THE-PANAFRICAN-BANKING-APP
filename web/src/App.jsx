@@ -4,6 +4,8 @@ import Converter from './components/Converter.jsx';
 import { simulate } from './lib/simulation.js';
 import './home.css';
 import './arrival.css';
+import './motion.css';
+import { ScrollMeter, CurrencyRibbon, Timeline, FeeRace, Facts } from './components/Showcase.jsx';
 
 const routes = [['Accra','GHS'], ['Lagos','NGN'], ['Nairobi','KES']];
 function Journey() {
@@ -32,12 +34,13 @@ export default function App() {
   useEffect(() => {
     if (!intro) return;
     const dismiss = () => setIntro(false);
-    const timer = setTimeout(dismiss, 1050);
+    const timer = setTimeout(dismiss, 1700);
     window.addEventListener('keydown', dismiss);
     return () => { clearTimeout(timer); window.removeEventListener('keydown', dismiss); };
   }, [intro]);
   return <div className="studioHome arrival">
     {intro && <div className="brandFlash" aria-hidden="true"><Logo size={76} animate /></div>}
+    <ScrollMeter />
     <main>
       <div className="lead">
         <small>LEGACY · TRANSFER SANDBOX</small>
@@ -47,7 +50,11 @@ export default function App() {
       </div>
       <Converter />
     </main>
+    <CurrencyRibbon />
     <Journey />
+    <Timeline />
+    <FeeRace />
+    <Facts />
     <section id="method"><h2>How the estimate works</h2>
       <p>We subtract the fee before converting the balance at the example rate. We round the payout to two decimal places.</p>
       <a href="#costs">Compare rates after fees →</a>
