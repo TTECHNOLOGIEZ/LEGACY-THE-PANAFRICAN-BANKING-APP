@@ -5,6 +5,8 @@ import { simulate } from './lib/simulation.js';
 import './home.css';
 import './arrival.css';
 import './motion.css';
+import './closing.css';
+import { Faq, Closing } from './components/Closing.jsx';
 import { ScrollMeter, CurrencyRibbon, Timeline, FeeRace, Facts } from './components/Showcase.jsx';
 
 const routes = [['Accra','GHS'], ['Lagos','NGN'], ['Nairobi','KES']];
@@ -59,5 +61,7 @@ export default function App() {
       <p>We subtract the fee before converting the balance at the example rate. We round the payout to two decimal places.</p>
       <a href="#costs">Compare rates after fees →</a>
     </section>
+    <Faq />
+    <Closing />
   </div>;
 }
