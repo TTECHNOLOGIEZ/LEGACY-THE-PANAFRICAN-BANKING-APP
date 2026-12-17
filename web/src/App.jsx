@@ -1,3 +1,4 @@
+import RouteGlobe from './components/RouteGlobe.jsx';
 import { useEffect, useState } from 'react';
 import Logo from './components/Logo.jsx';
 import Converter from './components/Converter.jsx';
@@ -14,18 +15,13 @@ function Journey() {
   const [index, choose] = useState(0);
   const [city, code] = routes[index];
   const payout = simulate('100', code).received / 100;
-  const arc = `M35 130 Q220 ${-64 + index * 36} 445 130`;
   return <section className="journey" aria-label="Compare destinations">
     <div><small>ONE HUNDRED US DOLLARS</small><h2>Where is it going?</h2>
       {routes.map(([name], i) => <button key={name} aria-pressed={index === i} onClick={() => choose(i)}>{name}</button>)}
-      <p>Illustrative USD 0.50 fee included. Not a live offer.</p>
+      <p>Illustrative USD 0.50 fee included. Routes and rates are illustrative.</p>
     </div>
     <div aria-live="polite">
-      <svg viewBox="0 0 480 158" aria-hidden="true" fill="none">
-        <g stroke="#417b69">{Array.from({length: 14}, (_, i) => <path key={i} d={`M35 130 Q220 ${-64 + i * 13} 445 130`} />)}</g>
-        <path key={code} d={arc} stroke="#dcfe92" strokeWidth="4" pathLength="1" className="thread" />
-        <circle cx="35" cy="130" r="9" fill="white"/><circle cx="445" cy="130" r="9" fill="#dcfe92"/>
-      </svg>
+      <RouteGlobe code={code} />
       <p>Estimated payout in {city}</p><b>{code} {payout.toLocaleString('en-US',{minimumFractionDigits:2})}</b>
     </div>
   </section>;
@@ -47,7 +43,7 @@ export default function App() {
       <div className="lead">
         <small>LEGACY · TRANSFER SANDBOX</small>
         <h1>Across borders.<br/><em>Closer to home.</em></h1>
-        <p>See what arrives in Accra, Lagos or Nairobi. Compare a fee, check the rate and try a transfer without moving money.</p>
+        <p>See what arrives in Accra, Lagos or Nairobi. Check the fee and example rate before you simulate a transfer. No money moves.</p>
         <a className="start" href="#studio">Try a transfer ↗</a><a href="#wallet">Explore demo wallet →</a>
       </div>
       <Converter />
