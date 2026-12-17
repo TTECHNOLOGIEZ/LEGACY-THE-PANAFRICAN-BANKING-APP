@@ -11,8 +11,8 @@ import './workspace.css';
 import './navigation.css';
 
 const pages = Object.values(import.meta.glob('./pages/*.jsx', { eager: true }));
-const primary = [['', 'Home'], ['#wallet', 'Wallets'], ['#studio', 'Transfer studio']];
-const tools = pages.map(p => [p.path, p.title]);
+const primary = [['#overview', 'Overview'], ['#wallet', 'Wallets'], ['#studio', 'Transfer studio']];
+const tools = [['', 'Home'], ...pages.filter(p => p.path !== '#overview').map(p => [p.path, p.title])];
 
 function Navigation({ active }) {
   const menu = useRef(null);
