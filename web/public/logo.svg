@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#00654c"/><path d="M17 14V48H47 M26 36Q26 19 47 19L39 11 M47 19L39 27" fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>LEGACY</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      circle { transform-origin: 47px 17px; animation: arrive 800ms ease-out; }
+      @keyframes arrive { 0% { transform: scale(.35) } 65% { transform: scale(1.24) } }
+    }
+  </style>
+  <rect width="64" height="64" rx="17" fill="#00543f"/>
+  <path d="M27 12L35 20V34L27 42Z" fill="#80c8aa"/>
+  <path d="M27 12L35 20V27Z" fill="#d7f4e4"/>
+  <path d="M27 42L35 27V34Z" fill="#369777"/>
+  <path d="M18 12V39Q18 49 28 49H34Q47 49 47 35V29" stroke="white" stroke-width="7"/>
+  <circle cx="47" cy="17" r="6" fill="#f6ce80"/>
+</svg>
