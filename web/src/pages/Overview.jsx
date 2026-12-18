@@ -1,28 +1,26 @@
-import { useState } from 'react';
-import './overview-panel.css';
-export const path = '#overview';
-export const title = 'Transfer overview';
-const routes = {GHS:'Ghana', NGN:'Nigeria', KES:'Kenya'};
-const money = (value, currency='USD') => (value/100).toLocaleString('en-US',{style:'currency',currency,currencyDisplay:'code'});
-export default function Overview({records, active}) {
-  const [code, select] = useState('');
-  if (!active) return null;
-  const rows = records.filter(r => !code || r.code === code);
-  const sum = field => rows.reduce((total,r) => total+r[field],0);
-  return <section className="lgPanel">
-    <p>Session simulations · Cleared on reload</p>
-    <div className="lgChoices">{['', ...Object.keys(routes)].map(c => <button key={c} aria-pressed={code===c} onClick={()=>select(c)}>{routes[c] || 'All routes'}</button>)}</div>
-    <div aria-live="polite" className="lgFigures" key={code}>
-      <div>Simulated volume<strong>{money(sum('cents'))}</strong></div>
-      <div>Included fees<strong>{money(sum('fee'))}</strong></div>
-      {code && <div>Estimated payout<strong>{money(sum('received'),code)}</strong></div>}
-    </div>
-    <a href="#studio">Simulate a transfer →</a>
-    <h2>Where your money would go</h2>
-    {rows.length ? Object.entries(routes).map(([c,name]) => {
-      const amount = rows.filter(r=>r.code===c).reduce((n,r)=>n+r.cents,0);
-      return amount > 0 && <div key={c}>{name} · {money(amount)}<div className="lgTrack"><i style={{width:`${100*amount/sum('cents')}%`}} /></div></div>;
-    }) : <p>No simulations for this selection yet.</p>}
-    <nav aria-label="Overview shortcuts">{['Wallet','Cards','Vaults','Budget','Business','Statements'].map(name => <a key={name} href={'#'+name.toLowerCase()}>{name} ↗</a>)}</nav>
-  </section>;
+import {useState} from 'react'
+import './overview-panel.css'
+import '../insights.css'
+export const path='#overview', title='Financial overview'
+const cats=['Food','Travel','Home']
+const ledger=Array.from({length:365},(_,i)=>({day:i,name:i%10===0?'Income':cats[i%3],value:i%10===0?640+i%97:-(12+i*17%75)}))
+const sum=rows=>rows.reduce((s,r)=>s+r.value,0)
+const date=i=>{const d=new Date();d.setDate(d.getDate()-i);return d.toLocaleDateString()}
+function Goals({cash}){
+ const [goals,set]=useState([])
+ return <article><h3>Savings goals</h3><form onSubmit={e=>{e.preventDefault();const f=e.currentTarget;set([...goals,{name:f.labelText.value,target:+f.amount.value,due:f.due.value,saved:0}]);f.reset()}}><input name='labelText' placeholder='Goal name' aria-label='Goal name' required maxLength={40}/><input name='amount' type='number' min='1' max='10000000' placeholder='Target USD' aria-label='Target USD' required/><label>Target date <input required name='due' type='date' min={new Date().toISOString().slice(0,10)}/></label><button>Create goal</button></form>{goals.map((g,i)=><div key={i}>{g.name} · {g.due} · {cash(g.saved)} / {cash(g.target)}<progress aria-label={g.name} value={g.saved} max={g.target}/>{g.saved===g.target?'★ Goal reached!':<button onClick={()=>set(goals.map(x=>x===g?{...g,saved:Math.min(g.target,g.saved+50)}:x))}>Add {cash(Math.min(50,g.target-g.saved))}</button>}<button onClick={()=>set(goals.filter(x=>x!==g))}>Remove</button></div>)}</article>
+}
+export default function Overview({active,records=[]}){
+ const [hide,toggle]=useState(false),[days,range]=useState(30),[limits,limit]=useState([550,520,650]),[query,search]=useState(''),[code,select]=useState(''),[filter,choose]=useState('All')
+ if(!active)return null
+ const cash=(n,currency='USD')=>hide?'••••':n.toLocaleString('en-US',{style:'currency',currency})
+ const rows=ledger.slice(0,days),income=sum(rows.filter(r=>r.value>0)),spent=income-sum(rows),month=ledger.slice(0,30),prior=sum(ledger.slice(30,60)),delta=sum(month)-prior
+ const match=rows.filter(r=>(filter==='All'||r.name===filter)&&`${r.name} ${date(r.day)}`.toLowerCase().includes(query.toLowerCase()))
+ const transfers=records.filter(r=>!code||r.code===code),total=k=>transfers.reduce((s,r)=>s+r[k],0)/100
+ return <section className='fi8'><div className='fiHero'><small>LEGACY / FINANCIAL INTELLIGENCE</small><h2>Portfolio · {cash(6000)}</h2><button aria-pressed={hide} onClick={()=>toggle(!hide)}>{hide?'Show amounts':'Hide amounts'}</button><p>Independent demo data · illustrative rates · edits reset on reload</p><p>USD {cash(3000)} · GHS {cash(24000,'GHS')} @ 12/USD · KES {cash(130000,'KES')} @ 130/USD</p></div>
+ <article><h3>Cash flow</h3>{[1,7,30,365].map((d,i)=><button key={d} aria-pressed={days===d} onClick={()=>range(d)}>{['Today','7 days','30 days','Year'][i]}</button>)}
+ <div key={days}>{[['Income',income],['Expenses',spent]].map(([label,n])=><div key={label}>{label} · {cash(n)}{!hide&&<div className='fiBar' tabIndex={0} title={label+' '+cash(n)} style={{width:100*n/Math.max(income,spent)+'%',background:label==='Income'?'#007556':'#d5a439'}}/>}</div>)}</div><strong>Net {cash(income-spent)}</strong><p>30-day net is {cash(Math.abs(delta))} {delta>=0?'above':'below'} the previous 30 days.</p></article>
+ <div className='fiGrid'><article><h3>Rolling 30-day budget</h3>{cats.map((c,i)=>{const used=-sum(month.filter(r=>r.name===c)),left=limits[i]-used;return <div key={c}><label>{c} · {cash(used)} spent {!hide&&<input type='number' min='0' max='1000000' aria-label={c+' USD limit'} value={limits[i]} onChange={e=>limit(limits.map((v,j)=>i===j?Math.max(0,Math.min(1000000,+e.target.value)):v))}/>}</label>{!hide&&<progress aria-label={c} max={limits[i]||1} value={used}/>}<p>{left<0?'Over by ':'Remaining '}{cash(Math.abs(left))}</p></div>})}<strong>{cash(limits.reduce((a,b)=>a+b,0))} total limit</strong><p>To save another 10% of spending, cut weekly costs by {cash(-sum(month.filter(r=>r.value<0))*0.1*7/30)}.</p></article><div><Goals cash={cash}/><article><h3>Coming up</h3>Internet · {date(-2)} · {cash(45)}<br/>Rent · {date(-9)} · {cash(450)}</article></div></div>
+ <article><h3>Activity · {days}d</h3><input type='search' aria-label='Search activity' placeholder='Category or date' value={query} onChange={e=>search(e.target.value)}/><select aria-label='Category' value={filter} onChange={e=>choose(e.target.value)}>{['All','Income',...cats].map(c=><option key={c}>{c}</option>)}</select><div style={{maxHeight:270,overflow:'auto'}} tabIndex={0}>{match.length?match.map(r=><p key={r.day}>{date(r.day)} · {r.name} · {cash(r.value)}</p>):'No matching activity'}</div></article>
+ <article><h3>Session transfers</h3>{['','GHS','NGN','KES'].map((c,i)=><button key={c} aria-pressed={code===c} onClick={()=>select(c)}>{['All routes','Ghana','Nigeria','Kenya'][i]}</button>)}<p>Volume {cash(total('cents'))} · Included fees {cash(total('fee'))} {code&&'· Payout '+cash(total('received'),code)}</p>{!transfers.length?'No simulations yet':!hide&&['GHS','NGN','KES'].map(c=>{const n=transfers.filter(r=>r.code===c).reduce((a,r)=>a+r.cents,0)/100;return n>0?<div key={c}>{c} · {cash(n)}<progress aria-label={c} value={n} max={total('cents')}/></div>:null})}<p><a href='#studio'>Simulate a transfer →</a></p>{['Wallet','Cards','Vaults','Budget','Business','Statements'].map(n=><a key={n} href={'#'+n.toLowerCase()}>{n} ↗ </a>)}</article></section>
 }
