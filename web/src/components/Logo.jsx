@@ -1,23 +1,26 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import React from 'react';
+import Concierge from './Concierge.jsx';
+import './signature.css';
+import './engraving.css';
 
-const strokes = ['M15 13V49H50', 'M25 38C25 26 32 19 48 19', 'M40 11L48 19L40 27'];
-
-export default function Logo({ size = 32, animate = false, withWord = true }) {
-  const reduced = useReducedMotion();
-  const draw = animate && !reduced;
-  return (
-    <span className="logo" role="img" aria-label="LEGACY">
-      <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64" fill="none">
-        <rect width="64" height="64" rx="15" fill="var(--legacy-green, #00654c)" />
-        <g stroke="white" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
-          {strokes.map((d, index) => draw ? (
-            <motion.path key={d} d={d} initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 0.32, delay: index * 0.17, ease: 'easeOut' }} />
-          ) : <path key={d} d={d} />)}
+export const MARK_ROUTE = 'M18 12V39Q18 49 28 49H34Q47 49 47 35V29';
+export default function Logo({size=32, animate=false, withWord=true}) {
+  return <>
+    <span className={`logo ${animate?'signature':''}`} role="img" aria-label="LEGACY">
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="17" fill="#00543f"/>
+        <g className="fold">
+          <path d="M27 12L35 20V34L27 42Z" fill="#80c8aa"/>
+          <path d="M27 12L35 20V27Z" fill="#d7f4e4"/>
+          <path d="M27 42L35 27V34Z" fill="#369777"/>
         </g>
+        <path d={MARK_ROUTE} pathLength="1" stroke="white" strokeWidth="7" className="inkRoute"/>
+        {animate && <path d={MARK_ROUTE+'V17'} pathLength="1" stroke="#f6ce80" strokeWidth="5" strokeLinecap="round" className="routeTip"/>}
+        <circle cx="47" cy="17" r="6" fill="#f6ce80" className="arrivalPoint"/>
+        {animate && <circle cx="47" cy="17" r="6" stroke="#f6ce80" className="echo"/>}
       </svg>
-      {withWord && <span className="logo-word">LEGACY</span>}
+      {withWord && <span className="logo-word" aria-hidden="true">{'LEGACY'.split('').map((letter,i)=><span key={letter} style={{animationDelay:`${360+i*42}ms`}}>{letter}</span>)}</span>}
     </span>
-  );
+    {withWord && !animate && <Concierge/>}
+  </>;
 }

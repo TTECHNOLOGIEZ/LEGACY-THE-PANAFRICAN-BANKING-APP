@@ -1,31 +1,45 @@
-# LEGACY
+<img src="https://raw.githubusercontent.com/ThaddeusHackz/ThaddeusHackz/main/assets/ttechnologies-mark.svg" width="56" alt="TTECHNOLOGIES">
 
-Low-fee cross-border money transfers, built Africa-first and usable worldwide.
+# LEGACY · Cross-border transfer quotes
 
-> **Status: sandbox.** Rates are illustrative and no real money moves. Live transfers need a licensed payments partner. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**What will the recipient actually get?** LEGACY is an Africa-first sandbox that shows how fees and exchange rates affect a transfer quote.
 
-**Live:** https://legacy-web-rho.vercel.app
+[Explore the demo](https://legacy-web-rho.vercel.app) · [Architecture](docs/ARCHITECTURE.md) · [TTECHNOLOGIES](https://github.com/TTECHNOLOGIEZ)
 
-## What's here
-- Animated logo intro (skipped when reduced motion is on)
-- Fee-transparent converter that shows what the recipient gets after fees
-- Demo wallet with sample balances, a balance-privacy toggle and activity filters
-- Supabase schema with RLS, a Render API and a Cloudflare Pages mirror
+> **Simulation only.** Rates and balances are illustrative. No real money moves. Live transfers would require a licensed payments partner. Use fictional details only.
 
-## Run it
-```bash
-cd web && npm install && npm run dev
-npm test        # unit tests
-npm run build   # production build
-```
-Copy `web/.env.example` to `web/.env.local` and fill in the public keys.
+## Compare two quotes
 
-## Deploy
-| Layer | Platform |
+Keep the send amount fixed and change the destination currency. Read the fee, rate and recipient amount together. Then work backwards from a target amount and check how rounding affects the quote.
+
+| Explore | Source |
 |---|---|
-| Web | Vercel (root `web/`), Cloudflare Pages mirror |
-| Data/Auth | Supabase |
-| API | Render (`render.yaml`) |
+| Quote calculation | [Quote logic](quote.mjs) · [Reverse calculation](reverse.mjs) |
+| Boundary cases | [Minimums](minimum.test.mjs) · [Rounding](rounding.test.mjs) |
+| Demo wallet | [Web app](web) · sample balances, privacy toggle and activity filters |
+
+## Run locally
+
+From the repository root, test the quote logic and build the interface:
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+For the separate wallet demo:
+
+```sh
+cd web
+npm install
+cp .env.example .env.local
+# Fill in public development settings.
+npm run dev
+```
+
+The animated intro respects reduced motion. The web app targets Vercel with a Cloudflare Pages mirror; [Supabase](supabase) holds the schema and row-level policies, and [Render](render.yaml) hosts the API configuration.
 
 ## Contributing
-All agents and humans follow [AGENTS.md](AGENTS.md). Skills and MCP servers are listed in [docs/SKILLS.md](docs/SKILLS.md).
+
+Read [AGENTS.md](AGENTS.md) and [the skills guide](docs/SKILLS.md). For a calculation change, add a test with fictional amounts, currency pair, fee, rounding rule and expected recipient total.

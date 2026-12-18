@@ -1,0 +1,12 @@
+.lgPanel {background:white;color:#0b0b0f;padding-block:1rem}
+.lgPanel :is(nav,.lgChoices,.lgFigures){display:flex;flex-wrap:wrap;gap:1rem;margin-block:2rem}
+.lgPanel button{padding:.7rem 1rem;border:1px solid #006b50;border-radius:2rem;background:white;color:#006b50;cursor:pointer}
+.lgPanel button[aria-pressed=true]{background:#006b50;color:white}
+.lgPanel a{color:#006b50;text-decoration:underline;text-underline-offset:4px}
+.lgFigures strong{display:block;font-size:clamp(1.25rem,3vw,2.4rem);letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.lgFigures>div{min-width:0;flex:1 1 14rem}
+.lgPanel h2{margin-block:3rem 1rem}
+.lgTrack{background:#edf2ef;margin:.6rem 0 1.4rem}
+.lgTrack i{display:block;height:7px;background:#006b50}
+@media(prefers-reduced-motion:no-preference){.lgTrack i{transition:width .35s ease}.lgFigures{animation:lgReveal .25s ease-out}}
+@keyframes lgReveal{from{opacity:0;transform:translateY(5px)}}

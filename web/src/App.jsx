@@ -1,30 +1,36 @@
+import RouteGlobe from './components/RouteGlobe.jsx';
 import { useEffect, useState } from 'react';
 import Logo from './components/Logo.jsx';
 import Converter from './components/Converter.jsx';
 import { simulate } from './lib/simulation.js';
 import './home.css';
-import './atlas.css';
+import './arrival.css';
+import './motion.css';
+import './closing.css';
+import './landing.css';
+import { Faq, Closing } from './components/Closing.jsx';
+import { ScrollMeter, CurrencyRibbon, Timeline, FeeRace, Facts } from './components/Showcase.jsx';
 
-const cities = { GHS: 'Accra', KES: 'Nairobi', NGN: 'Lagos' };
-
-function Atlas() {
-  const [code, choose] = useState('GHS');
-  const sample = simulate('100', code);
-  return <section className="atlas" aria-labelledby="atlas-title">
-    <div>
-      <small>ROUTE ATLAS / USD 100</small>
-      <h2 id="atlas-title">One starting amount. Three destinations.</h2>
-      <p>Compare a fixed example after a USD 0.50 fee. These cities illustrate the demo, not service availability.</p>
-      {Object.entries(cities).map(([key,city]) => <button type="button" key={key} aria-pressed={code === key} onClick={() => choose(key)}>{city}</button>)}
+const routes = [['Accra','GHS'], ['Lagos','NGN'], ['Nairobi','KES']];
+function Journey() {
+  const [index, choose] = useState(0);
+  const [city, code] = routes[index];
+  const payout = simulate('100', code).received / 100;
+  return <section className="journey" aria-label="Compare destinations">
+    <div><small>ONE HUNDRED US DOLLARS</small><h2>What arrives in {city}?</h2>
+      {routes.map(([name], i) => <button key={name} aria-pressed={index === i} onClick={() => choose(i)}>{name}</button>)}
+      <p>Illustrative USD 0.50 fee included. Routes and rates are illustrative.</p>
+      <svg className="wovenRoute" key={code} viewBox="0 0 400 140" aria-hidden="true" fill="none">
+        {Array.from({ length: 13 }, (_, i) => <path key={i} pathLength="1"
+          style={{ animationDelay: `${i * 24}ms` }} stroke={i === 6 ? '#a56312' : 'currentColor'}
+          d={`M10 92 C100 ${i * 12 - 42} 260 ${code === 'GHS' ? 115 - i * 8 : code === 'KES' ? i * 8 : 170 - i * 12} 390 42`} />)}
+        <circle cx="10" cy="92" r="7" fill="currentColor" />
+        <circle cx="390" cy="42" r="7" fill="#a56312" />
+      </svg>
     </div>
     <div aria-live="polite">
-      <svg key={code} viewBox="0 0 320 112" aria-hidden="true" fill="none" stroke="currentColor">
-        <path d="M12 90H308" strokeDasharray="2 6" />
-        <path className="arc" pathLength="1" d={`M12 90 Q160 ${code === 'GHS' ? -65 : code === 'KES' ? 0 : -30} 308 90`} strokeWidth="2" />
-        <circle cx="12" cy="90" r="6" fill="white"/><circle cx="308" cy="90" r="6" fill="currentColor"/>
-      </svg>
-      <p>{cities[code]} · Estimated payout</p>
-      <strong>{code} {(sample.received / 100).toLocaleString('en-US',{minimumFractionDigits:2})}</strong>
+      <RouteGlobe code={code} />
+      <p>Estimated payout in {city}</p><b>{code} {payout.toLocaleString('en-US',{minimumFractionDigits:2})}</b>
     </div>
   </section>;
 }
@@ -33,26 +39,34 @@ export default function App() {
   const [intro, setIntro] = useState(() => !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
     if (!intro) return;
-    const timer = setTimeout(() => setIntro(false), 1200);
-    return () => clearTimeout(timer);
+    const dismiss = () => setIntro(false);
+    const timer = setTimeout(dismiss, 1700);
+    window.addEventListener('keydown', dismiss);
+    return () => { clearTimeout(timer); window.removeEventListener('keydown', dismiss); };
   }, [intro]);
-  return <div className="studioHome">
-    {intro && <div className="brandFlash" aria-hidden="true"><Logo size={78} animate /></div>}
+  return <div className="studioHome arrival">
+    {intro && <div className="brandFlash" aria-hidden="true"><Logo size={76} animate /></div>}
+    <ScrollMeter />
     <main>
-      <div>
-        <small>LEGACY / TRANSFER SANDBOX</small>
-        <h1>What arrives<br/><em>after fees?</em></h1>
-        <p>Choose two currencies to see the fee, the amount converted and the estimated payout.</p>
-        <p>Example rates only. No accounts are opened and no money moves.</p>
-        <a href="#wallet">Explore demo wallet →</a>
+      <div className="lead">
+        <small>LEGACY · TRANSFER SANDBOX</small>
+        <h1>Across borders.<br/><em>Closer to home.</em></h1>
+        <p>See what arrives in Accra, Lagos or Nairobi. Check the fee and example rate before you simulate a transfer. No money moves.</p>
+        <a className="start" href="#studio">Try a transfer ↗</a><a href="#wallet">Explore demo wallet →</a>
       </div>
       <Converter />
     </main>
-    <Atlas />
-    <section id="method">
-      <h2>Follow the calculation</h2>
-      <ol><li>Start with the amount in the sending currency.</li><li>Subtract the estimated fee. If it covers the full amount, the estimate is zero.</li><li>Multiply the remainder by the example rate. Displayed figures are rounded.</li></ol>
-      <a href="#studio">Review a sample transfer →</a>
+    <CurrencyRibbon />
+    <nav className="quickActions" aria-label="Quick actions"><a href="#costs">Compare fees ↗</a><a href="#vaults">Plan savings ↗</a><a href="#statements">Review activity ↗</a></nav>
+    <Journey />
+    <Timeline />
+    <FeeRace />
+    <Facts />
+    <section id="method"><h2>How the estimate works</h2>
+      <ol><li>Start with the amount you entered.</li><li>Subtract the fee before converting the balance.</li><li>Multiply by the example rate and round the payout to two decimal places.</li></ol>
+      <a href="#costs">Compare rates after fees →</a>
     </section>
+    <Faq />
+    <Closing />
   </div>;
 }

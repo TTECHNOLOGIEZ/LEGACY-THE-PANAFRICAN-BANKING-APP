@@ -1,36 +1,7 @@
-nav.workspaceNav {
-  position: relative;
-  z-index: 80;
-  overflow: visible;
-  margin: auto;
-  padding: 16px 4%;
-  gap: 8px clamp(12px, 3vw, 36px);
-  flex-wrap: wrap;
-  font-size: 15px;
-}
-nav.workspaceNav .logo { flex: 0 0 auto; width: auto; }
-.workspaceNav summary { cursor: pointer; padding: 10px 14px; border-radius: 24px; color: white; background: var(--accent); }
-.toolMenu {
-  position: absolute;
-  inset: 100% 0 auto auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
-  width: min(100%, 680px);
-  max-height: 65dvh;
-  overflow: auto;
-  gap: 20px;
-  padding: 24px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 16px 44px #073b341a;
-}
-.toolMenu h2 { font: 600 13px system-ui; color: #50665e; margin-bottom: 8px; }
-.toolMenu a { display: flex; width: 100%; }
-.toolMenu a:hover { text-decoration: underline; }
-@media (max-width: 680px) {
-  nav.workspaceNav { justify-content: space-between; font-size: 14px; }
-  nav.workspaceNav .logo { margin: 0; }
-  nav.workspaceNav > a { order: 1; }
-  nav.workspaceNav::before { content: ''; flex-basis: 100%; order: 1; height: 0; }
-}
+.workspaceNav.mast { display:flex; align-items:center; justify-content:space-between; overflow:visible; flex-wrap:wrap; margin:auto; gap:8px 24px; padding:16px 4%; position:relative; z-index:20; }
+.mast.workspaceNav .logo { flex:0 0 auto; width:auto; margin-right:auto; }
+.mast summary { cursor:pointer; padding:12px 18px; border-radius:28px; background:#073b34; color:white; }
+.mast details > div { position:absolute; top:100%; right:4%; background:white; border:1px solid #cbded7; width:min(480px,92%); box-sizing:border-box; padding:16px; border-radius:18px; box-shadow:0 14px 32px #073b341a; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:auto; max-height:65dvh; }
+.mast details a { white-space:normal; padding:4px 10px; font-size:15px; }
+.mast details a:hover { background:#ecf7f0; }
+@media(max-width:680px){ .workspaceNav.mast { gap:4px 10px; font-size:14px; } .mast > a { order:2; } .mast details { margin-left:auto; } .mast.workspaceNav .logo { margin-right:0; } .mast.workspaceNav::before { content:''; flex-basis:100%; order:1; } }
