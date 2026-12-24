@@ -14,6 +14,7 @@ export function Emblem({ size = 36, draw = false }) {
     <circle cx='32' cy='32' r='31' fill='#090A0B' />
     <circle className='ring' cx='32' cy='32' r='30' stroke={gold} strokeWidth='1.6' pathLength='1' transform='rotate(-90 32 32)' />
     {size >= 64 && <circle className='ticks' cx='32' cy='32' r='27' stroke={gold} strokeWidth='2' pathLength='60' strokeDasharray='.14 .86' />}
+    <g className='satellite'><circle cx='32' cy='2' r='1.9' fill='#F4E3B8' /></g>
     {MERIDIANS.map((d) => <path key={d} className='meridian' d={d} stroke={gold} strokeWidth='1.5' pathLength='1' />)}
     <path className='stem' d={MARK_ROUTE} stroke={gold} strokeWidth='5' pathLength='1' />
     <circle className='arrival' cx='47' cy='46' r='4.6' fill='#00A37A' stroke='#090A0B' strokeWidth='1.6' />

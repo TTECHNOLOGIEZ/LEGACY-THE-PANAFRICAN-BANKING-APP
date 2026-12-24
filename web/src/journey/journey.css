@@ -18,7 +18,7 @@
   padding: clamp(16px, 4vw, 48px);
   background: var(--bg);
   color: var(--text);
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--text-face);
   line-height: 1.5;
 }
 .jn[data-theme="light"] {
@@ -80,7 +80,7 @@
 
 .jn-stage { animation: jn-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .jn-screen { display: grid; gap: 22px; max-width: 920px; }
-.jn-title { margin: 0; font-family: ui-serif, Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(1.8rem, 4.5vw, 3.2rem); line-height: 1.08; letter-spacing: -0.01em; outline: none; }
+.jn-title { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(1.8rem, 4.5vw, 3.2rem); line-height: 1.08; letter-spacing: -0.01em; outline: none; }
 .jn-lede { margin: 0; max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
 .jn-muted { color: var(--muted); margin: 0; }
 .jn-error { color: var(--danger); min-height: 1.4em; margin: 0; }
@@ -90,7 +90,7 @@
 .jn-block h3 { margin: 0; font-size: 1rem; font-weight: 600; }
 .jn-label { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .jn-num { font-variant-numeric: tabular-nums; }
-.jn-big { margin: 4px 0 0; font-family: ui-serif, Georgia, serif; font-size: clamp(2.4rem, 7vw, 4.4rem); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.jn-big { margin: 4px 0 0; font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4.4rem); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
 .jn-balance { display: grid; gap: 6px; padding: 24px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); position: relative; overflow: hidden; }
 .jn-balance::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--gold) 22%, transparent) 50%, transparent 65%); background-size: 250% 100%; animation: jn-sheen 6s ease-in-out infinite; pointer-events: none; }
@@ -117,7 +117,7 @@
   color: #F7F5EF;
 }
 .jn-chip { width: 42px; height: 30px; border-radius: 7px; background: linear-gradient(135deg, #F4DFA6, #D6B675 45%, #9C7B3D); }
-.jn-card-brand { font-family: ui-serif, Georgia, serif; letter-spacing: 0.3em; color: #D6B675; }
+.jn-card-brand { font-family: var(--display); letter-spacing: 0.3em; color: #D6B675; }
 .jn-card-num { font-variant-numeric: tabular-nums; letter-spacing: 0.12em; }
 .jn-card-name { font-size: 0.8rem; letter-spacing: 0.15em; }
 .jn-card small { color: #B3AEA2; font-size: 0.7rem; }
@@ -138,14 +138,14 @@
 .jn-node { fill: var(--emerald); stroke: var(--gold); stroke-width: 2; }
 .jn-node-dest { fill: var(--gold); }
 .jn-dot { fill: var(--gold); filter: drop-shadow(0 0 6px var(--gold)); }
-.jn-route-label { fill: var(--muted); font-size: 12px; font-family: Inter, system-ui, sans-serif; }
+.jn-route-label { fill: var(--muted); font-size: 12px; font-family: var(--text-face); }
 
 .jn-dl { display: grid; gap: 10px; margin: 0; }
 .jn-dl > div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .jn-dl dt { color: var(--muted); }
 .jn-dl dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; }
 .jn-dl small { color: var(--muted); }
-.jn-dl-hero dd { font-family: ui-serif, Georgia, serif; font-size: 1.6rem; color: var(--gold-text); }
+.jn-dl-hero dd { font-family: var(--display); font-size: 1.6rem; color: var(--gold-text); }
 
 .jn-rates { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .jn-rates li { display: grid; grid-template-columns: 4rem 1fr auto; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }

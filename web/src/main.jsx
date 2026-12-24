@@ -6,11 +6,13 @@ import '@fontsource/marcellus/latin-400.css';
 import '@fontsource-variable/hanken-grotesk/wght.css';
 import './brand.css';
 import './app.css';
+import { followPointer } from './lib/pointer.js';
 import App from './App.jsx';
 import Wallet from './Wallet.jsx';
 import Studio from './Studio.jsx';
 import Nav from './components/Nav.jsx';
 import Intro from './components/Intro.jsx';
+import './motion.css';
 
 const pages = Object.values(import.meta.glob('./pages/*.jsx', { eager: true }));
 const primary = ['#overview', '#wallet', '#journey'];
@@ -35,6 +37,7 @@ function Root() {
     window.addEventListener('hashchange', navigate);
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
+  useEffect(followPointer, []);
   const previous = useRef(hash);
   useEffect(() => {
     const changed = previous.current !== hash;
@@ -59,6 +62,7 @@ function Root() {
   }
   return <MotionConfig reducedMotion='user'>
     {intro && <Intro key={intro.run} quick={intro.quick} onReveal={() => setReady(true)} onDone={() => setIntro(null)} />}
+    {active && <i className='wipe' key={active} aria-hidden='true' />}
     <Nav active={active} primary={primary} sections={sections} labels={labels} onHome={goHome} />
     {!active && <App ready={ready} />}
     <div className='workspace' hidden={!active}>
@@ -66,7 +70,7 @@ function Root() {
       <div hidden={active !== '#studio'}><Studio person={person} history={records} setHistory={setRecords} /></div>
       {pages.map(({ default: Page, path, title }) => <main className='workspacePage' key={path} hidden={active !== path}>
         <small>Sandbox. No real transactions.</small><h1>{title}</h1>
-        <Page start={start} records={records} active={active === path} />
+        <div className='sheet glow'><Page start={start} records={records} active={active === path} /></div>
       </main>)}
     </div>
   </MotionConfig>;

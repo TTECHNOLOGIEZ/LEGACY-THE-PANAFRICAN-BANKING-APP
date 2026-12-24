@@ -15,7 +15,7 @@ export default function Converter() {
   const q = valid ? live : null;
   const options = codes.map((code) => <option key={code}>{code}</option>);
   function swap() { setFrom(to); setTo(from); setTurns(turns + 1); }
-  return <section className='converter' aria-label='Illustrative transfer quote'>
+  return <section className='converter glow' aria-label='Illustrative transfer quote'>
     <div className='leg'>
       <label htmlFor='quote-amount'>You send</label>
       <input id='quote-amount' inputMode='decimal' autoComplete='off' value={amount} onChange={(e) => setAmount(e.target.value)} aria-invalid={!valid} aria-describedby='amount-limit' />

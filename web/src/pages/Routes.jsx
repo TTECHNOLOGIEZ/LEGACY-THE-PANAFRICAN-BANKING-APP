@@ -35,7 +35,7 @@ export default function Routes(){
  {step===0&&<>
  <label>Destination <select value={code} onChange={e=>select(e.target.value)}>{Object.entries(destinations).map(([c,d])=><option key={c} value={c}>{d[0]} · {c}</option>)}</select></label>
  <div>{Object.entries(destinations).map(([c,d])=><button key={c} aria-pressed={c===code} onClick={()=>select(c)}>{d[1]}</button>)}</div>
- <svg viewBox="0 0 450 220" width="100%" aria-hidden="true"><path d="M0 165H450M270 0V220" stroke="#71978b" strokeDasharray="3 4"/><text x="24" y="29">New York</text><path d={`M48 43 Q175 0 ${x} ${y}`} fill="none" stroke="#00654c" strokeWidth="3"/><circle cx="48" cy="43" r="4"/>{Object.entries(destinations).map(([c,d])=><circle key={c} cx={d[2]} cy={d[3]} r={code===c?6:3} fill="#a76a12"/>)}<text x={x} y={y+29} textAnchor="middle">{city}</text></svg>
+ <svg className="routeMap" viewBox="0 0 450 220" width="100%" aria-hidden="true"><path d="M0 165H450M270 0V220" stroke="#71978b" strokeDasharray="3 4"/><text x="24" y="29">New York</text><path className="routeArc" key={code} pathLength="1" d={`M48 43 Q175 0 ${x} ${y}`} fill="none" stroke="#00654c" strokeWidth="3"/><circle cx="48" cy="43" r="4"/>{Object.entries(destinations).map(([c,d])=><circle key={c} cx={d[2]} cy={d[3]} r={code===c?6:3} fill="#a76a12"/>)}<text x={x} y={y+29} textAnchor="middle">{city}</text></svg>
  {recent.length>0&&<div>Recent: {recent.slice(0,3).map(r=><button key={r.id} onClick={()=>select(r.code,r.name)}>{r.name}</button>)}</div>}
  <label>Saved recipients <input type="search" value={search} onChange={e=>find(e.target.value)}/></label>
  <div>{matches.map(n=><button key={n} aria-pressed={name===n} onClick={()=>pick(n)}>{n}</button>)}{!matches.length&&'No matches'}</div>

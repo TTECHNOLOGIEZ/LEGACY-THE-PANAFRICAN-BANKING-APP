@@ -5,6 +5,9 @@ import Card3D from './components/Card3D.jsx';
 import Converter from './components/Converter.jsx';
 import Rolling from './components/Rolling.jsx';
 import Rosette from './components/Rosette.jsx';
+import Aurora from './components/Aurora.jsx';
+import Story from './components/Story.jsx';
+import { Marquee, SplitTitle, Statement } from './components/Kinetic.jsx';
 import PurposeIcon from './components/PurposeIcon.jsx';
 import { Emblem } from './components/Logo.jsx';
 import { compareCosts } from './lib/compare.js';
@@ -24,8 +27,9 @@ const out = [0.16, 1, 0.3, 1];
 function Hero({ ready }) {
   const [city, setCity] = useState(CITIES[0]);
   return <section className='hero' data-ready={ready}>
+    <Aurora />
     <div className='heroCopy'>
-      <h1><span className='rise'><span>Home is closer</span></span> <span className='rise'><span>than the map says.</span></span></h1>
+      <SplitTitle text='Home is closer than the map says.' />
       <p className='lede'>See what arrives, what it costs and what it is for, before anything moves.</p>
       <div className='ctas'>
         <a className='button gold' href='#journey'>Try a transfer</a>
@@ -34,8 +38,9 @@ function Hero({ ready }) {
       <p className='truth'>This is a sandbox. No real money moves, and LEGACY is not a bank.</p>
     </div>
     <div className='heroGlobe'>
+      <div className='orbit' aria-hidden='true'><i /><i /><i /></div>
       <Globe origin={ORIGIN} destination={city} ready={ready} />
-      <div className='payout'>
+      <div className='payout glow'>
         <p aria-live='polite'><span>USD 100.00 to {city.name} arrives as</span>
           <strong>{city.code} <Rolling value={formatMinor(city.quote.receiveMinor, city.code)} /></strong>
           <span>after a USD {formatMinor(city.quote.feeCents, 'USD')} fee, at an example rate</span></p>
@@ -46,6 +51,11 @@ function Hero({ ready }) {
     </div>
   </section>;
 }
+
+const BANDS = [
+  ['Accra', 'Lagos', 'Nairobi', 'Johannesburg'],
+  ['School fees', 'Clinic bills', 'Rent', 'The weekly shop', 'Prepaid units'],
+];
 
 // [what it pays for, what a request would show, who confirms it]
 const REQUESTS = {
@@ -73,7 +83,7 @@ function Purpose() {
     <div className='purposeList' role='group' aria-label='Purpose'>
       {PURPOSES.map((p) => <button key={p.id} type='button' aria-pressed={p.id === id} onClick={() => setId(p.id)}><PurposeIcon id={p.id} />{p.label}</button>)}
     </div>
-    <div className='request' aria-live='polite'>
+    <div className='request glow' aria-live='polite'>
       <Rosette />
       <AnimatePresence mode='wait' initial={false}>
         <motion.div key={id} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.28, ease: out }}>
@@ -151,6 +161,9 @@ const QUESTIONS = [
 export default function App({ ready }) {
   return <main className='landing'>
     <Hero ready={ready} />
+    <Marquee rows={BANDS} />
+    <Statement text='Money crosses borders every day, and the reason for it usually gets left behind. LEGACY is a sandbox for keeping the reason attached, from the first quote to the last line of the receipt.' />
+    <Story />
     <section className='desk' id='method' aria-labelledby='desk-title'>
       <div>
         <h2 id='desk-title' className='reveal'>What leaves. What arrives.</h2>
@@ -175,7 +188,7 @@ export default function App({ ready }) {
       <div>{QUESTIONS.map(([q, a]) => <details key={q} name='faq'><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
     <footer className='colophon'>
-      <p className='colophonWord' aria-hidden='true'>LEGACY</p>
+      <p className='colophonWord' aria-hidden='true'>{[...'LEGACY'].map((letter, i) => <span key={i} style={{ '--i': i }}>{letter}</span>)}</p>
       <div><p>A TTECHNOLOGIES product, founded by Thaddeus Tagoe.</p><p>Sandbox only. LEGACY is not a licensed bank or payment provider.</p></div>
     </footer>
   </main>;
