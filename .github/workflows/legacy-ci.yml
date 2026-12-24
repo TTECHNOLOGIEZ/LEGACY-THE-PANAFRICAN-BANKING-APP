@@ -1,10 +1,10 @@
 name: legacy-ci
 on:
   pull_request:
-    paths: ['web/**', 'api/**']
+    paths: ['web/**', 'api/**', 'quote.mjs', 'reverse.mjs', '*.test.mjs']
   push:
     branches: [main]
-    paths: ['web/**', 'api/**']
+    paths: ['web/**', 'api/**', 'quote.mjs', 'reverse.mjs', '*.test.mjs']
 jobs:
   web:
     runs-on: ubuntu-latest
@@ -23,3 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node --test api/src
+  calculations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node --test quote.test.mjs reverse.test.mjs rounding.test.mjs minimum.test.mjs
