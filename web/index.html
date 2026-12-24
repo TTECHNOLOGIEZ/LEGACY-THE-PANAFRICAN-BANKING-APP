@@ -1,11 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Compare sample transfers to Ghana, Kenya and Nigeria. Explore wallets and statements without moving money." />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#090A0B" />
+    <meta name="description" content="See what arrives in Ghana, Nigeria, Kenya or South Africa, what it costs and what it is for. A sandbox: no real money moves." />
     <link rel="icon" href="/logo.svg" />
     <title>LEGACY | Cross-border transfer sandbox</title>
+    <style>html{background:#090A0B}html[data-theme=light]{background:#F7F5EF}</style>
+    <script>
+      try { if (localStorage.getItem('legacy:theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) { /* Dark is the default. */ }
+    </script>
   </head>
   <body>
     <div id="root"></div>
