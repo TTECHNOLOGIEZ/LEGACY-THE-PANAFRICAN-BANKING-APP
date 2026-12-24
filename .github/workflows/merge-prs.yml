@@ -1,13 +1,13 @@
 name: Merge pull requests
 
 on:
-  workflow\_dispatch:
+  workflow_dispatch:
     inputs:
-      pr\_numbers:
+      pr_numbers:
         description: "Pull request numbers in merge order, comma-separated, e.g. 82,84,83"
         required: true
         type: string
-      merge\_method:
+      merge_method:
         description: "Merge method"
         required: true
         type: choice
@@ -26,22 +26,24 @@ jobs:
     steps:
       - name: Mark drafts ready and merge in order
         env:
-          GH\_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          METHOD: ${{ inputs.merge\_method }}
-          PR\_LIST: ${{ inputs.pr\_numbers }}
+          METHOD: ${{ inputs.merge_method }}
+          PR_LIST: ${{ inputs.pr_numbers }}
         run: |
           set -euo pipefail
-          IFS=',' read -ra NUMS &lt;&lt;&lt; "$PR\_LIST"
-          for raw in "${NUMS\[@\]}"; do
-            n="$(echo "$raw" | tr -d '\[:space:\]')"
-            \[ -n "$n" \] || continue
-            state="$(gh pr view "$$n" --repo "$$REPO" --json state -q .state)"
-            if \[ "$state" != "OPEN" \]; then
+          IFS=',' read -ra NUMS <<< "$PR_LIST"
+          for raw in "${NUMS[@]}"; do
+            n="$(echo "$raw" | tr -d '[:space:]')"
+            [ -n "$n" ] || continue
+            state="$(gh pr view "$n" --repo "$REPO" --json state -q .state)"
+            if [ "$state" != "OPEN" ]; then
               echo "PR #$n is $state, skipping"
               continue
             fi
-            if \[ "$(gh pr view "$$n" --repo "$$REPO" --json isDraft -q .isDraft)" = "true" \]; then
-              gh pr ready "$$n" --repo "$$REPO"
+            if [ "$(gh pr view "$n" --repo "$REPO" --json isDraft -q .isDraft)" = "true" ]; then
+              gh pr ready "$n" --repo "$REPO"
             fi
-            gh pr merge "$$n" --repo "$$REPO"
+            gh pr merge "$n" --repo "$REPO" "--$METHOD"
+            echo "Merged PR #$n"
+          done
