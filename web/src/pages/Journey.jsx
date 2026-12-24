@@ -4,6 +4,6 @@ import '../journey/journey.css';
 export const title = 'Transfer journey';
 export const path = '#journey';
 
-export default function Journey() {
-  return <JourneyView />;
+export default function Journey({ active }) {
+  return <JourneyView active={active} />;
 }

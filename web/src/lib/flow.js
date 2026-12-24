@@ -30,6 +30,11 @@ export function availableCents(state) {
   return OPENING_SIMULATED_CENTS + balanceOf(state.postings, 'sandbox:payer', 'USD');
 }
 
+// Text for an amount field. parseMinor rejects thousands separators, so leave them out.
+function editable(minorUnits, code) {
+  return formatMinor(minorUnits, code).replaceAll(',', '');
+}
+
 function recalculate(state) {
   try {
     if (state.mode === 'send') {
@@ -37,7 +42,7 @@ function recalculate(state) {
       return { ...state, quote, error: '' };
     }
     const quote = reverseUsdTransfer(parseMinor(state.receiveText, state.target), state.target);
-    return { ...state, quote, sendText: formatMinor(quote.sendCents, 'USD'), error: '' };
+    return { ...state, quote, sendText: editable(quote.sendCents, 'USD'), error: '' };
   } catch (err) {
     return { ...state, quote: null, error: err.message };
   }
@@ -54,8 +59,12 @@ export function reducer(state, action) {
       }
       return { ...state, name, step: 'dashboard', error: '' };
     }
-    case 'mode':
-      return recalculate({ ...state, mode: action.mode });
+    case 'mode': {
+      // Carry the current payout over, so switching direction never starts from an empty field.
+      const carry = action.mode === 'receive' && state.mode === 'send' ? recalculate(state).quote : null;
+      const receiveText = carry ? editable(carry.receiveMinor, carry.code) : state.receiveText;
+      return recalculate({ ...state, mode: action.mode, receiveText });
+    }
     case 'target':
       return recalculate({ ...state, target: action.code });
     case 'send':

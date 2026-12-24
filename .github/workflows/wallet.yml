@@ -21,3 +21,4 @@ jobs:
           trap 'kill "$pid" || true' EXIT
           curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:4174/ >/dev/null
           node tests/wallet.browser.mjs
+          node tests/journey.browser.mjs
