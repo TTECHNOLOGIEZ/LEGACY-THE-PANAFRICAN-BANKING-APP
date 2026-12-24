@@ -1,65 +1,34 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import './styles.css';
-import './live.css';
+import { MotionConfig } from 'framer-motion';
+import '@fontsource/marcellus/latin-ext-400.css';
+import '@fontsource/marcellus/latin-400.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import './brand.css';
+import './app.css';
 import App from './App.jsx';
 import Wallet from './Wallet.jsx';
 import Studio from './Studio.jsx';
-import Logo from './components/Logo.jsx';
-import './theme.css';
-import './workspace.css';
-import './navigation.css';
-import './groups.css';
+import Nav from './components/Nav.jsx';
+import Intro from './components/Intro.jsx';
 
 const pages = Object.values(import.meta.glob('./pages/*.jsx', { eager: true }));
-const primary = [['#overview', 'Overview'], ['#wallet', 'Wallets'], ['#studio', 'Transfer studio']];
-const labels = new Map([['', 'Home'], ...primary, ...pages.map(p => [p.path, p.title])]);
+const primary = ['#overview', '#wallet', '#journey'];
+const labels = new Map([['', 'Home'], ['#wallet', 'Wallets'], ['#studio', 'Transfer studio'], ...pages.map((p) => [p.path, p.title])]);
 const groups = [
-  ['Transfers', ['#studio', '#people', '#costs', '#routes', '#statements']],
-  ['Money', ['#wallet', '#cards', '#vaults', '#budget', '#business']],
+  ['Transfers', ['#journey', '#studio', '#people', '#costs', '#routes', '#statements']],
+  ['Money', ['#overview', '#wallet', '#cards', '#vaults', '#budget', '#business', '#wealth']],
 ];
 const grouped = new Set(groups.flatMap(([, paths]) => paths));
-const sections = [...groups, ['Workspace', [...labels.keys()].filter(path => !grouped.has(path))]];
-
-function Navigation({ active }) {
-  const menu = useRef(null);
-  const toggle = useRef(null);
-  const [query, setQuery] = useState('');
-  const term = query.trim().toLowerCase();
-  const results = sections.map(([name, paths]) => [name, paths.filter(path => labels.has(path) && `${name} ${labels.get(path)} ${path}`.toLowerCase().includes(term))]).filter(([, paths]) => paths.length);
-  function close() { menu.current.open = false; setQuery(''); }
-  useEffect(() => {
-    function outside(e) { if (!menu.current.contains(e.target)) close(); }
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('focusin', outside);
-    return () => {
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('focusin', outside);
-    };
-  }, []);
-  useEffect(close, [active]);
-  function link(path) {
-    return <a key={path} href={path || '#'} onClick={close} aria-current={active === path ? 'page' : undefined}>{labels.get(path)}</a>;
-  }
-  return <nav className="workspaceNav mast" aria-label="Sandbox">
-    <Logo />{primary.map(([path]) => link(path))}
-    <details ref={menu} onToggle={e => { if (!e.currentTarget.open) setQuery(''); }} onKeyDown={e => {
-      if (e.key === 'Escape') { close(); toggle.current.focus(); }
-    }}>
-      <summary ref={toggle}>All tools</summary>
-      <div className="toolMenu">
-        <input type="search" aria-label="Search banking tools" placeholder="Search banking tools" value={query} onChange={e => setQuery(e.target.value)} />
-        {!results.length && <p role="status">No matching tools</p>}
-        {results.map(([name, paths]) => <section key={name}><h2>{name}</h2>{paths.map(link)}</section>)}
-      </div>
-    </details>
-  </nav>;
-}
+const sections = [...groups, ['Workspace', [...labels.keys()].filter((path) => !grouped.has(path))]];
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function Root() {
   const [hash, setHash] = useState(location.hash);
   const [person, setPerson] = useState(null);
   const [records, setRecords] = useState([]);
+  const [intro, setIntro] = useState(() => (calm() ? null : { run: 0 }));
+  const [ready, setReady] = useState(calm);
   const active = labels.has(hash) ? hash : '';
   useEffect(() => {
     const navigate = () => setHash(location.hash);
@@ -74,20 +43,32 @@ function Root() {
     if (hash === '#method') document.getElementById('method')?.scrollIntoView();
     else if (changed) {
       window.scrollTo(0, 0);
-      const visible = [...document.querySelectorAll('main h1')].find(h => !h.closest('[hidden]'));
+      const visible = [...document.querySelectorAll('main h1')].find((h) => !h.closest('[hidden]'));
       if (visible) { visible.tabIndex = -1; visible.focus({ preventScroll: true }); }
     }
   }, [hash, active]);
   function start(recipient) { setPerson({ ...recipient }); location.hash = 'studio'; }
-  return <>
-    <Navigation active={active} />
-    {!active && <App />}
-    {active === '#wallet' && <Wallet />}
-    <div hidden={active !== '#studio'}><Studio person={person} history={records} setHistory={setRecords} /></div>
-    {pages.map(({ default: Page, path, title }) => <main className="workspacePage" key={path} hidden={active !== path}>
-      <small>LEGACY / SANDBOX · No real transactions</small><h1>{title}</h1>
-      <Page start={start} records={records} active={active === path} />
-    </main>)}
-  </>;
+  function goHome(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || calm()) return;
+    e.preventDefault();
+    if (intro) return;
+    setReady(false);
+    setIntro({ run: performance.now(), quick: true });
+    // Change page once the doors have closed over it.
+    setTimeout(() => { location.hash = ''; window.scrollTo(0, 0); }, 260);
+  }
+  return <MotionConfig reducedMotion='user'>
+    {intro && <Intro key={intro.run} quick={intro.quick} onReveal={() => setReady(true)} onDone={() => setIntro(null)} />}
+    <Nav active={active} primary={primary} sections={sections} labels={labels} onHome={goHome} />
+    {!active && <App ready={ready} />}
+    <div className='workspace' hidden={!active}>
+      {active === '#wallet' && <Wallet />}
+      <div hidden={active !== '#studio'}><Studio person={person} history={records} setHistory={setRecords} /></div>
+      {pages.map(({ default: Page, path, title }) => <main className='workspacePage' key={path} hidden={active !== path}>
+        <small>Sandbox. No real transactions.</small><h1>{title}</h1>
+        <Page start={start} records={records} active={active === path} />
+      </main>)}
+    </div>
+  </MotionConfig>;
 }
 createRoot(document.getElementById('root')).render(<React.StrictMode><Root /></React.StrictMode>);
