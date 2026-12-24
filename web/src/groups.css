@@ -1,7 +1,0 @@
-.mast details .toolMenu {gap:12px;text-align:left}
-.toolMenu input,.toolMenu [role=status] {grid-column:1/-1}
-.toolMenu input {min-width:0;width:100%;box-sizing:border-box;min-height:44px;padding:10px;font-size:16px;border:1px solid #60847a;border-radius:12px}
-.mast .toolMenu h2 {font-size:16px;color:#065f46;margin:8px 10px}
-.mast .toolMenu a {box-sizing:border-box;display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
-.mast .toolMenu :focus-visible {outline:2px solid #065f46;outline-offset:2px}
-@media(max-width:480px){.mast details .toolMenu {grid-template-columns:1fr}}

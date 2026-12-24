@@ -10,7 +10,7 @@ try {
     const nav = page.getByRole('navigation', { name: 'Sandbox' });
     const wallet = nav.getByRole('link', { name: 'Wallets', exact: true });
     await wallet.waitFor();
-    assert.equal(await page.locator('.brandFlash').count(), 0);
+    assert.equal(await page.locator('.intro').count(), 0);
     await wallet.press('Enter');
     await page.locator('.walletDemo h1:focus').waitFor();
     assert.equal(await wallet.getAttribute('aria-current'), 'page');

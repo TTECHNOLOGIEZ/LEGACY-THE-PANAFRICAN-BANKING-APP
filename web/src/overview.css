@@ -1,7 +1,2 @@
-.walletDemo .accountSplit {display:grid;grid-template-columns:minmax(0, 3fr) minmax(0, 2fr);align-items:center;gap:24px}
-.walletDemo aside {line-height:1.9}
-.walletDemo a {display:inline-block;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
-.walletDemo meter {display:block;width:100%;height:18px}
-.walletDemo input {font:inherit;display:block;width:100%;border:1px solid #52796f;padding:12px;border-radius:8px;margin:8px 0}
-.walletDemo .accountSplit strong {font-size:clamp(20px,4vw,32px);overflow-wrap:anywhere}
-@media(max-width:700px){.walletDemo .accountSplit{grid-template-columns:1fr;gap:0}.walletDemo aside{margin-bottom:24px}}
+.accountSplit { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: start; }
+@media (max-width: 700px) { .accountSplit { grid-template-columns: minmax(0, 1fr); gap: 8px; } }

@@ -2,14 +2,15 @@
   <title>LEGACY</title>
   <style>
     @media (prefers-reduced-motion: no-preference) {
-      circle { transform-origin: 47px 17px; animation: arrive 800ms ease-out; }
+      .arrival { transform-origin: 47px 46px; animation: arrive 800ms ease-out; }
       @keyframes arrive { 0% { transform: scale(.35) } 65% { transform: scale(1.24) } }
     }
   </style>
-  <rect width="64" height="64" rx="17" fill="#00543f"/>
-  <path d="M27 12L35 20V34L27 42Z" fill="#80c8aa"/>
-  <path d="M27 12L35 20V27Z" fill="#d7f4e4"/>
-  <path d="M27 42L35 27V34Z" fill="#369777"/>
-  <path d="M18 12V39Q18 49 28 49H34Q47 49 47 35V29" stroke="white" stroke-width="7"/>
-  <circle cx="47" cy="17" r="6" fill="#f6ce80"/>
+  <circle cx="32" cy="32" r="31" fill="#090A0B"/>
+  <g stroke="#D6B675">
+    <circle cx="32" cy="32" r="30" stroke-width="1.6"/>
+    <path d="M22 15C36 17 47 29 47 46M22 28C30 29 35 36 35 46" stroke-width="1.5"/>
+    <path d="M22 15V41Q22 46 27 46H47" stroke-width="5"/>
+  </g>
+  <circle class="arrival" cx="47" cy="46" r="4.6" fill="#00A37A" stroke="#090A0B" stroke-width="1.6"/>
 </svg>
