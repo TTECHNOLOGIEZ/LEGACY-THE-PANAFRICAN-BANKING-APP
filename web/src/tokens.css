@@ -1,0 +1,90 @@
+/* LEGACY design tokens. Every colour in the app resolves here, once per theme. */
+:root {
+  color-scheme: dark;
+  --obsidian: #090A0B;
+  --gold: #D6B675;
+  --emerald: #006B50;
+  --ivory: #F7F5EF;
+  --graphite: #202326;
+
+  --bg: var(--obsidian);
+  --surface: #121416;
+  --raised: #1A1D20;
+  --text: var(--ivory);
+  --muted: #B3AEA2;
+  --line: rgb(247 245 239 / .14);
+  --field-line: rgb(247 245 239 / .42);
+  --gold-text: #D6B675;
+  --emerald-text: #5ED2AA;
+  --danger: #FF9B8A;
+  --focus: #F0D59B;
+
+  --globe-lit: #1D2225;
+  --globe-core: #0B0D0E;
+  --globe-dot: #A9A598;
+  --globe-home: #E3C482;
+  --globe-route: #F4DFA6;
+
+  --display: 'Ojuju Variable', 'Trebuchet MS', sans-serif;
+  --body: 'Onest Variable', system-ui, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --edge: max(20px, calc((100vw - 1280px) / 2));
+  --bar: 68px;
+  --dock: 0px;
+}
+[data-theme=light] {
+  color-scheme: light;
+  --bg: var(--ivory);
+  --surface: #FFFFFF;
+  --raised: #ECE8DD;
+  --text: #090A0B;
+  --muted: #55524B;
+  --line: rgb(9 10 11 / .15);
+  --field-line: rgb(9 10 11 / .5);
+  --gold-text: #76561A;
+  --emerald-text: #006B50;
+  --danger: #A3361F;
+  --focus: #76561A;
+
+  --globe-lit: #FFFFFF;
+  --globe-core: #E4DECF;
+  --globe-dot: #8D8778;
+  --globe-home: #006B50;
+  --globe-route: #8A6416;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  padding-bottom: var(--dock);
+  accent-color: var(--emerald);
+}
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+h1:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) { :root { --bar: 60px; --dock: calc(68px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Theme change opens as a circle from the switch that caused it. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

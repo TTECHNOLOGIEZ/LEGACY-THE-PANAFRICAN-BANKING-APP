@@ -1,0 +1,17 @@
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logoWord { font: 700 1.12rem/1 var(--display); letter-spacing: .2em; }
+.emblem { display: block; flex: none; overflow: visible; }
+.emblem * { transform-box: view-box; }
+.eTicks { transform-origin: 32px 32px; }
+.ePoint, .eEcho { transform-origin: 45px 45px; }
+.eEcho { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .eTicks { transition: transform .9s var(--ease); }
+  a:hover > .logo .eTicks { transform: rotate(48deg); }
+  a:hover > .logo .eArc { stroke-dasharray: 1; animation: eDraw .8s var(--ease); }
+  a:hover > .logo .eEcho { animation: eEcho .7s .45s both; }
+}
+@keyframes eDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes eLand { from { transform: scale(0); } 60% { transform: scale(1.5); } to { transform: scale(1); } }
+@keyframes eEcho { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(5); } }

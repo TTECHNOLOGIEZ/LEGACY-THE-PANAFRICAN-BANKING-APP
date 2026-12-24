@@ -1,0 +1,47 @@
+.intro {
+  position: fixed; inset: 0; z-index: 200; overflow: hidden;
+  display: grid; place-content: center; justify-items: center; gap: clamp(28px, 5vh, 48px);
+  background: #090A0B; color: #F7F5EF; cursor: pointer;
+}
+.introMark { position: relative; width: clamp(128px, 18vmin, 188px); aspect-ratio: 1; }
+.introCopy { position: relative; display: grid; justify-items: center; }
+.introWord { display: flex; font: 700 clamp(2.4rem, 9vmin, 5.6rem)/1 var(--display); letter-spacing: .22em; margin-right: -.22em; }
+.introWord span { overflow: hidden; padding-block: .06em; }
+.introWord b {
+  display: block; font-weight: inherit; color: transparent;
+  background: linear-gradient(100deg, #F7F5EF 38%, #D6B675 48%, #FFF7E2 52%, #F7F5EF 62%) 100% 0 / 320% 100%;
+  -webkit-background-clip: text; background-clip: text;
+}
+.introNote { position: absolute; top: calc(100% + 28px); color: #B3AEA2; font-size: .85rem; white-space: nowrap; }
+.introRose { position: absolute; left: 50%; top: 50%; width: 150vmax; translate: -50% -50%; stroke: #D6B675; stroke-width: .12; opacity: .34; }
+
+/* The logo in the bar is empty while its larger self is on stage. */
+[data-intro] [data-brand] .emblem { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .introRose { animation: roseTurn 5s var(--ease) both; }
+  .introWord b { animation: wordRise .8s calc(1s + var(--i) * 60ms) var(--ease) both, wordSheen 1.1s calc(1.25s + var(--i) * 40ms) ease-out both; }
+  .introNote { animation: noteIn .5s 1.2s both; }
+  .intro .eBezel, .intro .eL, .intro .eArc, .intro .eMeridian { stroke-dasharray: 1; }
+  .intro .eBezel { animation: eDraw .9s var(--ease) both; }
+  .intro .eTicks { animation: tickWind 1.5s var(--ease) both; }
+  .intro .eL { animation: eDraw .7s .28s cubic-bezier(.65, 0, .25, 1) both; }
+  .intro .eMeridian { animation: eDraw .6s .7s var(--ease) both; }
+  .intro .eArc { animation: eDraw .65s .82s cubic-bezier(.65, 0, .25, 1) both; }
+  .intro .ePoint { animation: eLand .5s 1.36s var(--ease) both; }
+  .intro .eEcho { animation: eEcho .9s 1.42s both; }
+
+  /* Tapping the logo: the finished emblem flies out, then winds once. */
+  .intro[data-mode=return] .eBezel, .intro[data-mode=return] .eL, .intro[data-mode=return] .eMeridian { animation: none; }
+  .intro[data-mode=return] .eTicks { animation: tickWind 1.2s .3s var(--ease); }
+  .intro[data-mode=return] .eArc { animation: eDraw .6s .62s cubic-bezier(.65, 0, .25, 1); }
+  .intro[data-mode=return] .ePoint { animation: eLand .45s 1.1s var(--ease); }
+  .intro[data-mode=return] .eEcho { animation-delay: 1.16s; }
+  .intro[data-mode=return] .introWord b { animation-delay: calc(.5s + var(--i) * 45ms), calc(.8s + var(--i) * 40ms); }
+  .intro[data-mode=return] .introNote { animation-delay: .8s; }
+}
+@keyframes roseTurn { from { transform: rotate(-50deg) scale(.35); opacity: 0; } to { transform: none; } }
+@keyframes tickWind { from { transform: rotate(-300deg); opacity: 0; } 30% { opacity: 1; } to { transform: none; } }
+@keyframes wordRise { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes wordSheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes noteIn { from { opacity: 0; } }
