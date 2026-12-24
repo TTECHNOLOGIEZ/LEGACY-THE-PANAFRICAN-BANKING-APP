@@ -1,6 +1,0 @@
-.journey .wovenRoute {display:block;width:100%;max-width:400px}
-.arrival .quickActions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;background:white;padding:24px 5%}
-.arrival .quickActions a {color:#065f46;padding:16px;border:1px solid #cbded7;border-radius:16px;font-weight:600}
-.arrival .quickActions a:is(:hover,:focus-visible) {background:#ecf7f0}
-@media(prefers-reduced-motion:no-preference){.wovenRoute path {stroke-dasharray:1;animation:weaveRoute 850ms ease-out backwards}.quickActions a {transition:background-color .2s}}
-@keyframes weaveRoute {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

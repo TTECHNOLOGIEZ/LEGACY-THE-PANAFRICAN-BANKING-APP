@@ -1,0 +1,5 @@
+.odo { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.odoWheels { display: inline-flex; line-height: 1.15; }
+.odoSlot { display: inline-block; height: 1.15em; overflow: hidden; }
+.odoWheel { display: grid; transform: translateY(calc(var(--d) * -10%)); transition: transform .9s calc(var(--w) * 18ms) var(--ease); }
+.odoWheel i { height: 1.15em; font-style: normal; text-align: center; }

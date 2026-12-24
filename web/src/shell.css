@@ -1,0 +1,72 @@
+/* The bar's blur sits on a pseudo-element so the phone dock can be fixed to the viewport. */
+.shell {
+  position: sticky; top: 0; z-index: 100; height: var(--bar);
+  display: flex; align-items: center; gap: 24px; padding-inline: var(--edge);
+}
+.shell::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+.shell a { text-decoration: none; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; }
+.brand:active .emblem { scale: .9; }
+.primary { display: flex; gap: 4px; }
+.primary a { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; color: var(--muted); font-weight: 500; font-size: .95rem; transition: color .2s; }
+.primary a:hover, .primary a[aria-current] { color: var(--text); }
+.primary a::after { content: ''; position: absolute; inset: auto 14px 4px; height: 2px; background: var(--gold); scale: 0 1; transform-origin: left; transition: scale .4s var(--ease); }
+.primary a[aria-current]::after { scale: 1; }
+.primary .icon { display: none; }
+.icon circle:last-of-type { fill: currentColor; stroke: none; }
+.icon-sun circle:last-of-type { fill: none; stroke: currentColor; }
+.shellTools { display: flex; align-items: center; gap: 8px; }
+.helpTrigger, .themeToggle, .shell summary {
+  display: inline-grid; place-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px;
+  background: none; color: var(--text); font-size: .92rem; font-weight: 500; cursor: pointer; list-style: none; transition: border-color .2s, background .2s;
+}
+.themeToggle { width: 44px; padding: 0; }
+.themeToggle .icon { transition: rotate .6s var(--ease); }
+.themeToggle:hover .icon { rotate: 60deg; }
+.helpTrigger:hover, .themeToggle:hover, .shell summary:hover { border-color: var(--gold); }
+.shell summary::-webkit-details-marker { display: none; }
+.shell details[open] summary { background: var(--gold); border-color: var(--gold); color: #090A0B; }
+
+.toolMenu {
+  position: absolute; top: calc(100% + 8px); right: var(--edge); width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - var(--bar) - var(--dock) - 24px); overflow: auto; overscroll-behavior: contain;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 20px; padding: 20px; border: 1px solid var(--line); border-radius: 18px;
+  background: var(--surface); box-shadow: 0 24px 60px rgb(0 0 0 / .35); transform-origin: top right;
+}
+.toolMenu > :is(input, p) { grid-column: 1 / -1; }
+.toolMenu input { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--field-line); border-radius: 12px; background: var(--bg); }
+.toolMenu h2 { margin: 12px 0 4px; font: 600 1.05rem var(--display); color: var(--gold-text); }
+.toolMenu a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; margin-inline: -10px; border-radius: 10px; }
+.toolMenu a:hover { background: var(--raised); }
+.toolMenu a[aria-current] { font-weight: 700; }
+
+.helpSheet { width: min(460px, calc(100vw - 32px)); max-height: 86dvh; margin: auto; padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--text); overscroll-behavior: contain; }
+.helpSheet::backdrop { background: rgb(5 6 7 / .72); }
+.helpSheet h2 { margin-bottom: 16px; font: 600 1.7rem/1.1 var(--display); }
+.helpSheet p { margin: 8px 0 16px; color: var(--muted); font-size: .9rem; }
+.helpSheet input { display: block; width: 100%; min-height: 48px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--field-line); border-radius: 12px; background: var(--bg); }
+.helpSheet button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 12px; background: none; cursor: pointer; }
+.helpSheet button[type=submit] { background: var(--gold); border-color: var(--gold); color: #090A0B; font-weight: 600; }
+.helpSheet [role=status]:not(:empty) { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--raised); }
+.helpSheet a { display: block; padding: 13px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .25s var(--ease); }
+.helpSheet a:hover { padding-left: 8px; color: var(--gold-text); }
+
+@media (max-width: 1000px) { .shell { gap: 12px; } .primary a { padding-inline: 10px; } .helpTrigger { padding-inline: 12px; } }
+@media (max-width: 760px) {
+  .primary {
+    position: fixed; inset: auto 0 0; z-index: 100; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    padding: 6px 8px env(safe-area-inset-bottom); background: var(--surface); border-top: 1px solid var(--line);
+  }
+  .primary a { flex-direction: column; justify-content: center; gap: 3px; min-height: 61px; padding: 0 2px; font-size: .72rem; white-space: nowrap; }
+  .primary a[aria-current] { color: var(--gold-text); }
+  .primary a::after { inset: 0 28% auto; }
+  .primary .icon { display: block; }
+  .toolMenu { right: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) { .logoWord { display: none; } .shellTools { gap: 6px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .shell details[open] .toolMenu, .helpSheet[open] { animation: panelIn .35s var(--ease); }
+}
+@keyframes panelIn { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
