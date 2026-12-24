@@ -77,15 +77,6 @@ h1:focus { outline: none; }
 /* Intro. --t scales every duration, so the logo-press version is the same piece played faster. */
 .intro { --t: 1; position: fixed; inset: 0; z-index: 1000; overflow: hidden; color: var(--ivory); cursor: pointer; }
 .intro[data-quick] { --t: .5; }
-.door { position: absolute; inset: 0 50% 0 0; background: var(--obsidian); border-right: 1px solid var(--gold); transition: transform .95s var(--in-out); }
-.door + .door { inset: 0 0 0 50%; border: 0; border-left: 1px solid var(--gold); }
-.door::before { content: ''; position: absolute; inset: 0; background: var(--lattice) center / 84px; opacity: 0; animation: latticeIn calc(2.4s * var(--t)) ease-out both; mask-image: radial-gradient(80vmax circle at 100% 50%, transparent 24%, #000); }
-.door + .door::before { mask-image: radial-gradient(80vmax circle at 0 50%, transparent 24%, #000); }
-.intro:not([data-leaving]) .door { border-color: transparent; }
-.intro[data-quick] .door { animation: doorLeft .25s var(--out) both; }
-.intro[data-quick] .door + .door { animation-name: doorRight; }
-.intro[data-leaving] .door { animation: none; transform: translateX(-101%); }
-.intro[data-leaving] .door + .door { transform: translateX(101%); }
 .introStage { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
 .introMark { transition: transform .95s var(--in-out); }
 .intro[data-leaving] .introMark { transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-s)); }
@@ -110,9 +101,6 @@ h1:focus { outline: none; }
 @keyframes letterUp { from { transform: translateY(110%); } to { transform: none; } }
 @keyframes sheen { to { background-position: -20% 0; } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes latticeIn { from { opacity: 0; background-size: 120px; } to { opacity: .16; background-size: 84px; } }
-@keyframes doorLeft { from { transform: translateX(-101%); } to { transform: none; } }
-@keyframes doorRight { from { transform: translateX(101%); } to { transform: none; } }
 
 /* The theme spreads from the button that changed it. */
 ::view-transition-old(root) { animation: none; }
