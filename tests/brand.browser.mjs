@@ -40,8 +40,9 @@ try {
   await gone();
   assert.ok(Date.now() - started < 2000);
 
-  // The theme survives a reload.
+  // The theme changes inside a view transition, then survives a reload.
   await page.getByRole('button', { name: 'Use light theme' }).click();
+  await page.locator('html[data-theme=light]').waitFor();
   await page.reload();
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
   assert.deepEqual(errors, []);
