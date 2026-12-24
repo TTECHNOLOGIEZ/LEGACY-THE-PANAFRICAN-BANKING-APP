@@ -1,0 +1,47 @@
+name: Merge pull requests
+
+on:
+  workflow\_dispatch:
+    inputs:
+      pr\_numbers:
+        description: "Pull request numbers in merge order, comma-separated, e.g. 82,84,83"
+        required: true
+        type: string
+      merge\_method:
+        description: "Merge method"
+        required: true
+        type: choice
+        options:
+          - merge
+          - squash
+        default: merge
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mark drafts ready and merge in order
+        env:
+          GH\_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          METHOD: ${{ inputs.merge\_method }}
+          PR\_LIST: ${{ inputs.pr\_numbers }}
+        run: |
+          set -euo pipefail
+          IFS=',' read -ra NUMS &lt;&lt;&lt; "$PR\_LIST"
+          for raw in "${NUMS\[@\]}"; do
+            n="$(echo "$raw" | tr -d '\[:space:\]')"
+            \[ -n "$n" \] || continue
+            state="$(gh pr view "$$n" --repo "$$REPO" --json state -q .state)"
+            if \[ "$state" != "OPEN" \]; then
+              echo "PR #$n is $state, skipping"
+              continue
+            fi
+            if \[ "$(gh pr view "$$n" --repo "$$REPO" --json isDraft -q .isDraft)" = "true" \]; then
+              gh pr ready "$$n" --repo "$$REPO"
+            fi
+            gh pr merge "$$n" --repo "$$REPO"
