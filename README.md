@@ -1,3 +1,7 @@
+<p align="center"><img src="docs/readme/banner.svg" alt="LEGACY. The Pan-African banking app." width="100%"></p>
+
+<p align="center"><a href="https://legacy-web-rho.vercel.app"><b>Open the live site</b></a></p>
+
 <img src="https://raw.githubusercontent.com/ThaddeusHackz/ThaddeusHackz/main/assets/ttechnologies-mark.svg" width="56" alt="TTECHNOLOGIES">
 
 # LEGACY · Cross-border transfer quotes
