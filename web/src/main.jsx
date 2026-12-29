@@ -16,7 +16,7 @@ import './motion.css';
 
 const pages = Object.values(import.meta.glob('./pages/*.jsx', { eager: true }));
 const primary = ['#journey', '#people', '#overview'];
-const hiddenLegacyPaths = new Set(['#wallet', '#cards', '#vaults', '#budget', '#wealth', '#costs']);
+const hiddenLegacyPaths = new Set(['#wallet', '#cards', '#vaults', '#budget', '#wealth', '#costs', '#archive', '#diagnostics', '#inbox', '#operations', '#reference', '#welcome']);
 const labels = new Map([['', 'Home'], ['#studio', 'Send money'], ...pages.filter((p) => !hiddenLegacyPaths.has(p.path)).map((p) => [p.path, p.path === '#overview' ? 'Activity' : p.title])]);
 const groups = [
   ['Send', ['#journey', '#studio', '#people', '#routes']],

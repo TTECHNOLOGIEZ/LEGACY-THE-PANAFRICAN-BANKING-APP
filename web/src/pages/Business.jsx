@@ -1,32 +1,30 @@
-import {useState} from 'react';
-export const path='#business';
-export const title='Business';
-export default function Business(){
-  const [rows,setRows]=useState([]);
-  const [filter,setFilter]=useState('All');
-  const outstanding=rows.reduce((n,r)=>r.closed?n:n+r.total,0);
-  function add(event){
+import { useMemo, useState } from 'react';
+import { ACCOUNT_LIMITS, DEMO_NOTICE } from '../lib/legacyConfig.js';
+export const path = '#business';
+export const title = 'Business transfers';
+const roles = ['Owner', 'Payment preparer', 'Payment approver', 'Accountant / Read-only'];
+const groups = ['Employees', 'Contractors', 'Suppliers', 'Project beneficiaries', 'Volunteers', 'Other recipients'];
+export default function Business() {
+  const [rows, setRows] = useState([]);
+  const [recipient, setRecipient] = useState('');
+  const [amount, setAmount] = useState('');
+  const [purpose, setPurpose] = useState('');
+  const [schedule, setSchedule] = useState('one-off');
+  const [role, setRole] = useState(roles[0]);
+  const total = useMemo(() => rows.reduce((sum, row) => sum + row.amount, 0), [rows]);
+  function add(event) {
     event.preventDefault();
-    const form=event.currentTarget;
-    const values=new FormData(form);
-    const hours=Number(values.get('hours'));
-    const rate=Number(values.get('rate'));
-    setRows([{id:`DRAFT-${rows.length+1}`,client:values.get('client'),hours,rate,total:hours*rate,closed:false},...rows]);
-    setFilter('All');form.reset();
+    const value = Number(amount);
+    if (!recipient.trim() || !purpose.trim() || !(value > 0) || value > ACCOUNT_LIMITS.business.perTransfer) return;
+    setRows([{ id: `PAY-${rows.length + 1}`, recipient: recipient.trim(), amount: value, purpose: purpose.trim(), schedule, status: 'Draft' }, ...rows]);
+    setRecipient(''); setAmount(''); setPurpose('');
   }
-  return <><p>Session-only estimates for sample clients. Nothing is sent or collected.</p>
-    <h2 aria-live="polite">Open drafts · USD {outstanding}</h2>
-    <form onSubmit={add}>
-      <label>Sample client <select name="client"><option>Harbour Studio</option><option>Forest Workshop</option></select></label>
-      <label>Hours <input type="number" min="1" max="500" name="hours" required defaultValue="8"/></label>
-      <label>USD per hour <input type="number" min="1" max="10000" name="rate" required defaultValue="50"/></label>
-      <button>Create draft</button>
-    </form>
-    <label>View invoices <select value={filter} onChange={e=>setFilter(e.target.value)}><option>All</option><option>Open</option><option>Closed</option></select></label>
-    {rows.filter(r=>filter==='All'||r.closed===(filter==='Closed')).map(r=>{
-      const text=`LEGACY SAMPLE ONLY — ${r.id}\n${r.client}\n${r.hours} hours × USD ${r.rate}\nBefore tax: USD ${r.total}\nNot a payment request.`;
-      return <article key={r.id}><h2>{r.client} · {r.id}</h2><p>{r.hours} hours × USD {r.rate} = USD {r.total} before tax</p>
-        <button onClick={()=>setRows(rows.map(x=>x.id===r.id?{...x,closed:!x.closed}:x))}>{r.closed?'Reopen':'Close'} draft</button>
-        <a download={`${r.id}.txt`} href={'data:text/plain;charset=utf-8,'+encodeURIComponent(text)}>Export sample</a></article>;
-    })}</>;
+  return <><p>{DEMO_NOTICE} Business payment execution is disabled until provider and compliance approval.</p>
+    <div className='sheetGrid'><section><h2>Create payment</h2><form onSubmit={add}>
+      <label>Recipient <input required value={recipient} onChange={e => setRecipient(e.target.value)} placeholder='Fictional recipient' /></label>
+      <label>Amount (EUR) <input required type='number' min='0.01' max={ACCOUNT_LIMITS.business.perTransfer} step='0.01' value={amount} onChange={e => setAmount(e.target.value)} /></label>
+      <label>Purpose <input required value={purpose} onChange={e => setPurpose(e.target.value)} placeholder='Project or payment purpose' /></label>
+      <label>Schedule <select value={schedule} onChange={e => setSchedule(e.target.value)}><option value='one-off'>Single payment</option><option value='weekly'>Weekly instruction</option><option value='monthly'>Monthly instruction</option><option value='custom'>Custom date</option></select></label>
+      <button>Add to review</button></form></section><section><h2>Approval role</h2><select value={role} onChange={e => setRole(e.target.value)}>{roles.map(item => <option key={item}>{item}</option>)}</select><p>Selected role: {role}</p><h3>Recipient groups</h3>{groups.map(group => <button type='button' key={group}>{group}</button>)}</section></div>
+    <section><h2>Payment review · {rows.length} items · EUR {total.toFixed(2)}</h2>{rows.length === 0 && <p>Add payments to review duplicates, purposes, schedules and total amount before confirmation.</p>}{rows.map(row => <article key={row.id}><h3>{row.id} · {row.recipient}</h3><p>EUR {row.amount.toFixed(2)} · {row.purpose} · {row.schedule} · {row.status}</p><button type='button' onClick={() => setRows(rows.filter(item => item.id !== row.id))}>Remove draft</button></article>)}</section></>;
 }
