@@ -3,6 +3,20 @@ import { flushSync } from 'react-dom';
 import Logo from './Logo.jsx';
 import Concierge from './Concierge.jsx';
 
+
+function LanguageSelect() {
+  const [language, setLanguage] = useState(() => {
+    try { return localStorage.getItem('legacy:language') || navigator.language?.slice(0, 2).toUpperCase() || 'EN'; } catch { return 'EN'; }
+  });
+  function change(e) {
+    const value = e.target.value;
+    setLanguage(value);
+    document.documentElement.lang = value.toLowerCase();
+    try { localStorage.setItem('legacy:language', value); } catch { /* session-only fallback */ }
+  }
+  return <label className='languageSelect'><span className='srOnly'>Language</span><select value={['EN','DE','FR'].includes(language) ? language : 'EN'} onChange={change} aria-label='Language'><option>EN</option><option>DE</option><option>FR</option></select></label>;
+}
+
 function ThemeToggle() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme);
   const next = theme === 'dark' ? 'light' : 'dark';
@@ -44,20 +58,21 @@ export default function Nav({ active, primary, sections, labels, onHome }) {
   }, []);
   useEffect(close, [active]);
   const link = (path) => <a key={path} href={path || '#'} onClick={close} aria-current={active === path ? 'page' : undefined}>{labels.get(path)}</a>;
-  return <nav className='nav' aria-label='Sandbox'>
+  return <nav className='nav' aria-label='LEGACY navigation'>
     <a className='navHome' href='#' aria-label='LEGACY home' onClick={onHome}><Logo /></a>
     <div className='navPrimary'>{primary.map(link)}</div>
     <details ref={menu} onToggle={(e) => { if (!e.currentTarget.open) setQuery(''); }} onKeyDown={(e) => {
       if (e.key === 'Escape') { close(); toggle.current.focus(); }
     }}>
-      <summary ref={toggle} className='navButton'>All tools</summary>
+      <summary ref={toggle} className='navButton'>Menu</summary>
       <div className='toolMenu'>
-        <input type='search' aria-label='Search banking tools' placeholder='Search tools' value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input type='search' aria-label='Search LEGACY navigation' placeholder='Search navigation' value={query} onChange={(e) => setQuery(e.target.value)} />
         {!results.length && <p role='status'>No matching tools</p>}
         {results.map(([name, paths]) => <section key={name}><h2>{name}</h2>{paths.map(link)}</section>)}
       </div>
     </details>
     <Concierge />
+    <LanguageSelect />
     <ThemeToggle />
   </nav>;
 }

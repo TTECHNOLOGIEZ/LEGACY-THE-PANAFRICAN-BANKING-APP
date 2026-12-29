@@ -15,12 +15,11 @@ import { formatMinor, quoteUsdTransfer } from './lib/money.js';
 import { PURPOSES, SIMULATION_NOTICE } from './lib/transfer.js';
 import './landing.css';
 
-const ORIGIN = { name: 'New York', at: [-74, 40.71] };
+const ORIGIN = { name: 'Germany', at: [10.45, 51.16] };
 const CITIES = [
   { name: 'Accra', code: 'GHS', at: [-0.19, 5.56] },
   { name: 'Lagos', code: 'NGN', at: [3.38, 6.52] },
   { name: 'Nairobi', code: 'KES', at: [36.82, -1.29] },
-  { name: 'Johannesburg', code: 'ZAR', at: [28.05, -26.2] },
 ].map((city) => ({ ...city, quote: quoteUsdTransfer(10000, city.code) }));
 const out = [0.16, 1, 0.3, 1];
 
@@ -29,13 +28,13 @@ function Hero({ ready }) {
   return <section className='hero' data-ready={ready}>
     <Aurora />
     <div className='heroCopy'>
-      <SplitTitle text='Home is closer than the map says.' />
-      <p className='lede'>See what arrives, what it costs and what it is for, before anything moves.</p>
+      <SplitTitle text='Send money across borders.' />
+      <p className='lede'>Simple, affordable international transfers for individuals, businesses and organisations.</p>
       <div className='ctas'>
-        <a className='button gold' href='#journey'>Try a transfer</a>
-        <a className='button' href='#overview'>Open the dashboard</a>
+        <a className='button gold' href='#journey'>Send money</a>
+        <a className='button' href='#business'>Business transfers</a>
       </div>
-      <p className='truth'>This is a sandbox. No real money moves, and LEGACY is not a bank.</p>
+      <p className='truth'>Demo environment. No real money is transferred.</p>
     </div>
     <div className='heroGlobe'>
       <div className='orbit' aria-hidden='true'><i /><i /><i /></div>
@@ -53,8 +52,8 @@ function Hero({ ready }) {
 }
 
 const BANDS = [
-  ['Accra', 'Lagos', 'Nairobi', 'Johannesburg'],
-  ['School fees', 'Clinic bills', 'Rent', 'The weekly shop', 'Prepaid units'],
+  ['Accra', 'Lagos', 'Nairobi'],
+  ['School fees', 'Clinic bills', 'Rent', 'The weekly shop'],
 ];
 
 // [what it pays for, what a request would show, who confirms it]
@@ -77,7 +76,7 @@ function Purpose() {
   const [title, shows, confirms] = REQUESTS[id];
   return <section className='purpose' aria-labelledby='purpose-title'>
     <div className='purposeIntro'>
-      <h2 id='purpose-title' className='reveal'>Send school fees, not just money.</h2>
+      <h2 id='purpose-title' className='reveal'>Send money for what matters.</h2>
       <p>Choose what a payment is for. The recipient decides whether to take part and what to share.</p>
     </div>
     <div className='purposeList' role='group' aria-label='Purpose'>
@@ -97,24 +96,6 @@ function Purpose() {
         </motion.div>
       </AnimatePresence>
       <p className='concept'>Design preview. The sandbox records a purpose but does not send requests yet.</p>
-    </div>
-  </section>;
-}
-
-function CostRace() {
-  const [amount, setAmount] = useState(1000);
-  const cost = compareCosts(amount);
-  const usd = (v) => new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', currencyDisplay: 'code' }).format(v);
-  return <section className='race' aria-labelledby='race-title'>
-    <h2 id='race-title' className='reveal'>The whole cost, side by side.</h2>
-    <div className='raceBody'>
-      <label htmlFor='race-amount'>Sending <output>{usd(amount)}</output></label>
-      <input id='race-amount' type='range' min='50' max='50000' step='50' value={amount} onChange={(e) => setAmount(Number(e.target.value))} />
-      <dl aria-live='polite'>
-        <div><dt>LEGACY fee model</dt><dd>{usd(cost.legacy)}</dd><i style={{ '--share': Math.max(cost.share, 0.006) }} /></div>
-        <div><dt>Bank wire model</dt><dd>{usd(cost.bank)}</dd><i style={{ '--share': 1 }} /></div>
-      </dl>
-      <p>Both are models, not offers. The wire model is USD 45 plus a 3% exchange markup. LEGACY charges 0.35% or less with a USD 0.50 minimum and a USD 250 cap.</p>
     </div>
   </section>;
 }
@@ -152,9 +133,9 @@ function Receipt() {
 }
 
 const QUESTIONS = [
-  ['Does LEGACY move real money?', 'No. It is a sandbox until a licensed partner is signed. Every balance and receipt here is simulated.'],
-  ['Is LEGACY a bank?', 'No. LEGACY does not hold deposits or a banking licence. Real transfers would run through licensed partners.'],
-  ['Where do the rates come from?', 'They are fixed example rates stored in the app. They are not live, and nobody is offering them.'],
+  ['Does LEGACY move real money?', 'No. This development environment is a demo. No real funds are transferred until legal, provider and launch approvals are complete.'],
+  ['How does LEGACY work?', 'LEGACY provides a transfer experience and quote engine designed to work with approved payment and payout partners.'],
+  ['Where do the rates come from?', 'This demo uses illustrative rates. Production quotes must use approved, time-limited provider pricing.'],
   ['Can I open an account?', 'Not yet. You can create a sandbox profile with a made-up name. It clears when you reload.'],
 ];
 
@@ -168,20 +149,11 @@ export default function App({ ready }) {
       <div>
         <h2 id='desk-title' className='reveal'>What leaves. What arrives.</h2>
         <p>The fee comes off first. The rest converts at the rate shown and rounds to the smallest unit of the currency.</p>
-        <a className='textLink' href='#costs'>Compare three destinations</a>
+        <a className='textLink' href='#journey'>Calculate a transfer</a>
       </div>
       <Converter />
     </section>
     <Purpose />
-    <section className='cardScene' aria-labelledby='card-title'>
-      <Card3D />
-      <div>
-        <h2 id='card-title' className='reveal'>Made like a watch. Carried like a passport.</h2>
-        <p>Freeze it, set a limit and test a purchase in the card lab. No card is issued.</p>
-        <a className='textLink' href='#cards'>Open the card lab</a>
-      </div>
-    </section>
-    <CostRace />
     <Receipt />
     <section className='faq' aria-labelledby='faq-title'>
       <h2 id='faq-title' className='reveal'>Straight answers.</h2>
@@ -189,7 +161,7 @@ export default function App({ ready }) {
     </section>
     <footer className='colophon'>
       <p className='colophonWord' aria-hidden='true'>{[...'LEGACY'].map((letter, i) => <span key={i} style={{ '--i': i }}>{letter}</span>)}</p>
-      <div><p>A TTECHNOLOGIES product, founded by Thaddeus Tagoe.</p><p>Sandbox only. LEGACY is not a licensed bank or payment provider.</p></div>
+      <div><p>A TTECHNOLOGIES product, founded by Thaddeus Tagoe.</p><p>Demo environment. No real money is transferred.</p></div>
     </footer>
   </main>;
 }

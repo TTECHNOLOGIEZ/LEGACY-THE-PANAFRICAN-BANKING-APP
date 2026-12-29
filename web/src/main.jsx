@@ -15,11 +15,12 @@ import Intro from './components/Intro.jsx';
 import './motion.css';
 
 const pages = Object.values(import.meta.glob('./pages/*.jsx', { eager: true }));
-const primary = ['#overview', '#wallet', '#journey'];
-const labels = new Map([['', 'Home'], ['#wallet', 'Wallets'], ['#studio', 'Transfer studio'], ...pages.map((p) => [p.path, p.title])]);
+const primary = ['#journey', '#people', '#overview'];
+const hiddenLegacyPaths = new Set(['#wallet', '#cards', '#vaults', '#budget', '#wealth', '#costs']);
+const labels = new Map([['', 'Home'], ['#studio', 'Send money'], ...pages.filter((p) => !hiddenLegacyPaths.has(p.path)).map((p) => [p.path, p.path === '#overview' ? 'Activity' : p.title])]);
 const groups = [
-  ['Transfers', ['#journey', '#studio', '#people', '#costs', '#routes', '#statements']],
-  ['Money', ['#overview', '#wallet', '#cards', '#vaults', '#budget', '#business', '#wealth']],
+  ['Send', ['#journey', '#studio', '#people', '#routes']],
+  ['Manage', ['#overview', '#business', '#statements', '#account']],
 ];
 const grouped = new Set(groups.flatMap(([, paths]) => paths));
 const sections = [...groups, ['Workspace', [...labels.keys()].filter((path) => !grouped.has(path))]];
@@ -68,7 +69,7 @@ function Root() {
     <div className='workspace' hidden={!active}>
       {active === '#wallet' && <Wallet />}
       <div hidden={active !== '#studio'}><Studio person={person} history={records} setHistory={setRecords} /></div>
-      {pages.map(({ default: Page, path, title }) => <main className='workspacePage' key={path} hidden={active !== path}>
+      {pages.filter(({ path }) => !hiddenLegacyPaths.has(path)).map(({ default: Page, path, title }) => <main className='workspacePage' key={path} hidden={active !== path}>
         <small>Sandbox. No real transactions.</small><h1>{title}</h1>
         <div className='sheet glow'><Page start={start} records={records} active={active === path} /></div>
       </main>)}
